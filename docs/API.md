@@ -1,8 +1,8 @@
 # @crhcss/my-layout API 文档
 
-> 版本 v2.0.0 · 生成自 src/mylayout/composables/apiDocs.js（npm run build:docs）
+> 版本 v2.1.0 · 生成自 src/mylayout/composables/apiDocs.js（npm run build:docs）
 
-**组件索引**：[MyBorderLayout](#myborderlayout) · [MyMainFrame](#mymainframe) · [MyPanel](#mypanel) · [MyPanelContent](#mypanelcontent) · [MyTabs](#mytabs) · [MySplitter](#mysplitter) · [MyFloatPanel](#myfloatpanel) · [MyGridLayout](#mygridlayout) · [MyGridList](#mygridlist) · [MyPagerBar](#mypagerbar) · [MyGridFilterBar](#mygridfilterbar) · [MyGridFilterDrawer](#mygridfilterdrawer) · [MyPhotoViewer](#myphotoviewer) · [MyPanoramaViewer](#mypanoramaviewer) · [Composables（组合式函数）](#composables-组合式函数-)
+**组件索引**：[MyBorderLayout](#myborderlayout) · [MyMainFrame](#mymainframe) · [MyPanel](#mypanel) · [MyPanelContent](#mypanelcontent) · [MyTabs](#mytabs) · [MySplitter](#mysplitter) · [MyFloatPanel](#myfloatpanel) · [MyGridLayout](#mygridlayout) · [MyGridList](#mygridlist) · [MyPagerBar](#mypagerbar) · [MyGridFilterBar](#mygridfilterbar) · [MyGridFilterDrawer](#mygridfilterdrawer) · [MyPhotoViewer](#myphotoviewer) · [MyPanoramaViewer](#mypanoramaviewer) · [MyTree](#mytree) · [MyTreeSelect](#mytreeselect) · [Composables（组合式函数）](#composables-组合式函数-)
 
 ## MyBorderLayout
 
@@ -78,6 +78,8 @@
 | `resize(layoutId?)` | void | 刷新布局（尺寸由 CSS 决定）。 |
 | `notifyPanel(action, region, name?)` | Boolean | MyPanel 委托入口（action: min / max / restore / close / refresh；min 即 hide）。 |
 | `getLayoutId() / getParentLayoutId() / getChildLayoutId(region, name?)` | String | 布局 id 体系（用于嵌套布局转发）。 |
+| `panelPropsOf(region) / tabPropsOf(region)` | Object \| null | 从当前激活面板 item 挑出可 v-bind 的 MyPanel 参数集 / MyTabs 参数集（自定义面板渲染时用，过滤 split / initSize 等布局专用键）。 |
+| `getRootEl() / getPanelLayerEl()` | HTMLElement \| null | 布局根元素 / 面板悬浮层元素（外挂浮层挂载定位用）。 |
 | `getSizes()` | Object | 当前区域尺寸快照 { north, south, west, east }。 |
 | `getRegionItem(region)` | Object | 当前激活面板的完整 item。 |
 
@@ -147,6 +149,7 @@
 | 名称 | 作用域 | 说明 |
 | --- | --- | --- |
 | `north / west / east / south / default` | { item, panelProps } | 透传给 MyBorderLayout 的同名区域插槽。 |
+| `tab-tool` | { region, item, tabs } | 透传给 MyBorderLayout 的标签栏尾部工具栏插槽。 |
 
 ## MyPanel
 
@@ -179,6 +182,7 @@
 | `max` | Boolean | `true` | 是否显示最大化按钮（布局区域内为区域最大化，已最大化时切换为还原按钮）。 |
 | `close` | Boolean | `false` | 是否显示关闭按钮。 |
 | `refresh` | Boolean | `false` | 是否显示刷新按钮。 |
+| `nav` | Boolean | `false` | header 导航按钮（仅布局区域内生效）：有上级（parentName）显示「后退」，有下级显示「前进」。 |
 
 ### Emits（事件）
 
@@ -323,7 +327,7 @@
 | `resize` | Boolean | `true` | 是否可拖拽 resize。 |
 | `minWidth / minHeight` | Number | `200 / 140` | resize 最小尺寸。 |
 | `maxWidth / maxHeight` | Number | `2000` | resize 最大尺寸。 |
-| `shade` | Boolean \| Number | `false` | 模态遮罩：true=默认遮罩；数字=透明度；false=无遮罩（带遮罩时自动居中）。 |
+| `shade` | Boolean \| Number \| String | `false` | 模态遮罩：true=默认遮罩；数字 / 数字字符串=透明度；false=无遮罩（带遮罩时自动居中）。 |
 | `shadeClose` | Boolean | `false` | shade 时点击遮罩是否关闭。 |
 | `zIndex` | Number | `999` | 层级。 |
 | `visible` | Boolean | `true` | 是否显示。 |
@@ -572,6 +576,94 @@ grid 列表的快速筛选条：N 个下拉（按剩余空间等比收缩）+ �
 | --- | --- | --- |
 | `error` | — | WebGL 初始化失败 / 纹理上传失败（调用方应退回平面查看）。 |
 
+## MyTree
+
+通用树：data 数据绑定（nodeKey / labelKey / childrenKey 可换字段名）、type 类型徽章、iconCls 节点图标、右键菜单、复选父子级联、懒加载。展开 / 加载状态缓存随 data 变更同步清理。
+
+### Props（属性）
+
+| 名称 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `data` | Array | `[]` | 树数据：[{ id, label, type?, data?, children?, isLeaf?, iconCls?, class? }]；data 绑定业务数据原样跟随节点返回。 |
+| `nodeKey / labelKey / childrenKey` | String | `'id' / 'label' / 'children'` | 节点 id / 标题 / 子节点字段名。 |
+| `selected` | String \| Number | `null` | 当前选中节点 id（null = 由组件内部维护，v-model:selected）。 |
+| `defaultExpandAll` | Boolean | `false` | 初始展开全部（data 变更后新增节点同样展开）。 |
+| `defaultExpandedKeys` | Array | `[]` | 初始展开的节点 id 数组。 |
+| `lazy` | Boolean | `false` | 懒加载开关：未加载节点显示展开箭头，首次展开时调用 load。 |
+| `load` | Function | `null` | 懒加载函数：(node, resolve) => void；resolve(children) 注入子节点，resolve([]) 后节点退化为叶子。 |
+| `menu` | Array | `null` | 右键菜单项 [{ name, title, divided?, disabled?, handler? }]；空 = 只发 node-contextmenu。打开前先选中该节点。 |
+| `checkable` | Boolean | `false` | 复选框列（多选）：父子级联（勾父全选子、子决定父半选）。 |
+| `checkStrictly` | Boolean | `false` | true = 父子勾选各自独立（关闭级联）。 |
+| `checked` | Array | `null` | 当前勾选节点 key 数组（null = 由组件内部维护，v-model:checked）。 |
+| `selectableTypes` | Array | `null` | 只允许选择 / 勾选这些类型（node.type）的节点；空 = 不限（其他类型复选框禁用）。 |
+| `nodeClass` | Function | `null` | 行附加 class：(node, depth) => string \| object。 |
+| `indent` | Number | `16` | 层级缩进（像素）。 |
+| `emptyText` | String | `''` | 空态文案（empty 插槽优先）。 |
+| `theme` | String | `''` | 主题：空值继承父级。 |
+
+### Emits（事件）
+
+| 名称 | 载荷 | 说明 |
+| --- | --- | --- |
+| `update:selected` | String \| Number \| null | 选中节点变化（v-model:selected）。 |
+| `update:checked` | Array | 勾选变化（v-model:checked，key 数组）。 |
+| `node-click` | node | 节点点击。 |
+| `node-expand` | { node, expanded } | 节点展开 / 收起。 |
+| `node-contextmenu` | { node, event } | 节点右键（无论是否配置菜单都先发）。 |
+| `menu-select` | { item, node } | 右键菜单自定义项被点击（菜单项自带 handler 时只走 handler({ node })）。 |
+| `check-change` | { keys, nodes } | 勾选变化（key 数组 + 节点数组）。 |
+
+### Methods（defineExpose 暴露方法，通过 ref 调用）
+
+| 签名 | 返回 | 说明 |
+| --- | --- | --- |
+| `getNode(id)` | Object \| null | 按 id 取节点（含 data / children 引用）。 |
+| `expand(id, expanded?)` | Boolean | 展开 / 收起节点（缺省展开）。 |
+| `getExpandedKeys()` | Array | 当前展开节点 key 数组。 |
+| `reload(id)` | Boolean | 重新懒加载该节点（清缓存后若处于展开态立即重取）。 |
+| `getSelectedNode()` | Object \| null | 当前选中节点。 |
+| `getCheckedKeys() / getCheckedNodes()` | Array | 当前勾选的 key 数组 / 节点数组。 |
+| `setChecked(keys)` | void | 程序化设置勾选（级联模式下自动补齐 / 回退父链）。 |
+| `clearChecked()` | void | 清空勾选。 |
+
+### Slots（插槽）
+
+| 名称 | 作用域 | 说明 |
+| --- | --- | --- |
+| `node` | { node, depth, selected } | 整行自定义节点渲染（替换默认图标 + 标题 + 徽章）。 |
+| `row-end` | { node, depth, selected } | 行尾区域（渲染按钮等自定义内容，追加在默认内容之后）。 |
+| `menu` | { items, node, run, close } | 自定义右键菜单（替换内置菜单渲染）。 |
+| `empty` | — | 空态内容（覆盖 emptyText）。 |
+
+## MyTreeSelect
+
+树形选择器：trigger = dropdown（触发器下方浮层，实时提交）/ dialog（居中弹框，确定 / 取消暂存提交）两种形态。checkable 多选（复选框级联，value 为 key 数组）否则单选（value 为节点 key）。浮层宽高固定（panelWidth × panelHeight / dialogWidth × panelHeight），树区内部滚动，下拉浮层 fixed 贴触发器（下方空间不足向上翻、右缘不出视口），不受外层 overflow 裁剪。
+
+### Props（属性）
+
+| 名称 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `data` | Array | `[]` | 树数据（同 MyTree.data）。 |
+| `nodeKey / labelKey / childrenKey` | String | `'id' / 'label' / 'children'` | 节点 id / 标题 / 子节点字段名。 |
+| `checkable` | Boolean | `false` | 多选模式（复选框级联）；value 为 key 数组。 |
+| `selectableTypes` | Array | `null` | 只允许选择这些类型（node.type）的节点；空 = 不限。 |
+| `lazy / load` | Boolean / Function | `false / null` | 懒加载开关与函数（同 MyTree，透传）。 |
+| `value` | String \| Number \| Array | `null` | 当前值：单选为节点 key，多选为 key 数组（v-model:value）。 |
+| `placeholder` | String | `'请选择'` | 触发器占位文案。 |
+| `trigger` | String | `'dropdown'` | 展示形态：dropdown = 触发器下方浮层（实时提交）；dialog = 居中弹框（确定后提交）。 |
+| `dialogTitle / dialogWidth` | String / Number | `'请选择节点' / 480` | 弹框形态的标题与宽度。 |
+| `panelWidth / panelHeight` | Number | `260 / 320` | 浮层固定宽高（下拉用 panelWidth，弹框用 dialogWidth），树区内部滚动。 |
+| `disabled` | Boolean | `false` | 禁用触发器。 |
+| `clearable` | Boolean | `true` | 是否显示清空按钮。 |
+| `theme` | String | `''` | 主题：空值继承父级。 |
+
+### Emits（事件）
+
+| 名称 | 载荷 | 说明 |
+| --- | --- | --- |
+| `update:value` | String \| Number \| Array \| null | 值变化（v-model:value）。 |
+| `change` | 单选 { value, node } / 多选 { value, nodes } | 值提交（下拉实时 / 弹框点确定）。 |
+
 ## Composables（组合式函数）
 
 主题、布局注册表、面板参数归一化、数据列表筛选与分页、照片加载等工具。
@@ -583,6 +675,7 @@ grid 列表的快速筛选条：N 个下拉（按剩余空间等比收缩）+ �
 | `import { normalizeTheme, themeClass, useThemeContext, THEMES, DEFAULT_THEME } from '.../composables/theme.js'` | — | 主题工具：normalizeTheme(str) 归一化；themeClass(theme) 返回类名；useThemeContext(props) 解析自身与父级主题。 |
 | `import { ROOT_LAYOUT_ID, genLayoutId, makeChildLayoutId, registerLayout, unregisterLayout, getLayout, hasLayout, listLayoutIds } from '.../composables/layoutRegistry.js'` | — | 布局注册表：用于嵌套布局 / 面板反查所属布局。makeChildLayoutId(parent, region, name) 生成子布局 id。 |
 | `import { normalizePanelItem, toPanelProps, normalizeMaxType, REGION_DEFAULTS, PANEL_DEFAULTS, REGION_SHOW_DEFAULTS, REGION_SIZE_DEFAULTS } from '.../composables/panelItem.js'` | — | 面板 / 区域 item 参数工具：归一化与挑选可 v-bind 的面板参数。 |
+| `import { resolvePathComponent, isComponentPath } from '.../composables/componentRegistry.js'` | — | 组件路径解析：相对项目根目录的组件路径字符串（如 /src/views/Foo.vue）→ 懒加载异步组件（item.component 与 open(item) 支持）。 |
 | `import { useGridFilter } from '.../composables/useGridFilter.js'` | — | grid 筛选：selects（快速下拉，options 不给时按数据生成选项）+ ranges（数值范围）配置驱动，返回 values / ranges / selectOptions / chips / activeCount / hasFilter / signature / filtered / setSelect / setRange / removeChip / clearChips / resetAll / selects / rangeFields。 |
 | `import { useLocalPager } from '.../composables/useLocalPager.js'` | — | 本地分页：全量数组按页切片，返回 page / pageSize / total / pageCount / rows / offset / reset；支持 resetKeys（任一变化回第 1 页）。 |
 | `import { useGridColumnControls } from '.../composables/useGridColumnControls.js'` | — | 表格列控制：列拖序 / 列宽拖拽 / 表头三态排序（返回 columns / sortKey / sortDir / sortRows / 各表头事件处理等）。 |

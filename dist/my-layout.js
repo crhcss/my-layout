@@ -7,13 +7,13 @@ var z = (e, t) => {
 }, ee = ["title"], B = {
 	viewBox: "0 0 24 24",
 	fill: "currentColor"
-}, V = ["d"], te = ["title"], ne = {
+}, V = ["d"], te = ["title"], H = {
 	viewBox: "0 0 24 24",
 	fill: "currentColor"
-}, H = ["d"], re = ["title"], U = {
+}, U = ["d"], ne = ["title"], W = {
 	viewBox: "0 0 24 24",
 	fill: "currentColor"
-}, W = ["d"], G = ["title"], K = {
+}, G = ["d"], K = ["title"], re = {
 	viewBox: "0 0 24 24",
 	fill: "currentColor"
 }, q = ["d"], ie = ["title"], ae = {
@@ -286,7 +286,7 @@ var z = (e, t) => {
 				title: je.value,
 				onMousedown: r[1] ||= R(() => {}, ["stop"]),
 				onClick: R(Qe, ["stop"])
-			}, [(x(), a("svg", ne, [o("path", { d: Ae.value }, null, 8, H)]))], 42, te)) : i("", !0),
+			}, [(x(), a("svg", H, [o("path", { d: Ae.value }, null, 8, U)]))], 42, te)) : i("", !0),
 			t.dual && t.nextCollapsible ? (x(), a("button", {
 				key: 2,
 				type: "button",
@@ -294,7 +294,7 @@ var z = (e, t) => {
 				title: Re.value,
 				onMousedown: r[2] ||= R(() => {}, ["stop"]),
 				onClick: R($e, ["stop"])
-			}, [(x(), a("svg", U, [o("path", { d: Le.value }, null, 8, W)]))], 42, re)) : i("", !0)
+			}, [(x(), a("svg", W, [o("path", { d: Le.value }, null, 8, G)]))], 42, ne)) : i("", !0)
 		], 64)) : (x(), a(e, { key: 1 }, [
 			t.collapsible ? (x(), a("button", {
 				key: 0,
@@ -303,7 +303,7 @@ var z = (e, t) => {
 				title: je.value,
 				onMousedown: r[3] ||= R(() => {}, ["stop"]),
 				onClick: R(Qe, ["stop"])
-			}, [(x(), a("svg", K, [o("path", { d: Ae.value }, null, 8, q)]))], 42, G)) : i("", !0),
+			}, [(x(), a("svg", re, [o("path", { d: Ae.value }, null, 8, q)]))], 42, K)) : i("", !0),
 			t.dual && t.nextCollapsible ? (x(), a("button", {
 				key: 1,
 				type: "button",
@@ -693,7 +693,7 @@ var Je = {
 		function te() {
 			c("close", u()), y("close");
 		}
-		function ne() {
+		function H() {
 			c("refresh", u()), y("refresh");
 		}
 		return (t, n) => (x(), a("div", {
@@ -745,7 +745,7 @@ var Je = {
 						type: "button",
 						class: "my-panel__btn",
 						title: "刷新",
-						onClick: R(ne, ["stop"])
+						onClick: R(H, ["stop"])
 					}, [(x(), a("svg", it, [o("path", { d: r.refresh }, null, 8, Q)]))])) : i("", !0),
 					D.value ? (x(), a("button", {
 						key: 3,
@@ -962,39 +962,39 @@ var vt = ["src"], yt = ["innerHTML"], bt = /*#__PURE__*/ z({
 		function te(e) {
 			return e?.closable == null ? u.closable : !!e.closable;
 		}
-		function ne(e) {
+		function H(e) {
 			let t = u.items.find((t) => t.name === e);
 			return !t || t.disabled ? !1 : (V("change", e) || (m.value = e), d("update:active", e), d("change", {
 				name: e,
 				item: t
 			}), !0);
 		}
-		function H(e) {
-			e.name !== S.value && ne(e.name);
+		function U(e) {
+			e.name !== S.value && H(e.name);
 		}
-		function re(e) {
+		function ne(e) {
 			let t = u.items.find((t) => t.name === e);
 			return t ? (d("close", {
 				name: e,
 				item: t
 			}), V("close", e)) : !1;
 		}
-		function U(e, t) {
-			t?.stopPropagation?.(), te(e) && re(e.name);
+		function W(e, t) {
+			t?.stopPropagation?.(), te(e) && ne(e.name);
 		}
-		function W(e) {
+		function G(e) {
 			return u.items.some((t) => t.name === e) ? (u.items.filter((t) => t.name !== e).forEach((e) => d("close", {
 				name: e.name,
 				item: e
 			})), V("closeOthers", e)) : !1;
 		}
-		function G() {
+		function K() {
 			return u.items.forEach((e) => d("close", {
 				name: e.name,
 				item: e
 			})), V("closeAll", S.value);
 		}
-		function K(e) {
+		function re(e) {
 			let t = e || S.value;
 			return t ? (L(t), d("refresh", {
 				name: t,
@@ -1030,7 +1030,7 @@ var vt = ["src"], yt = ["innerHTML"], bt = /*#__PURE__*/ z({
 				name: e.name,
 				item: e,
 				event: t
-			}), u.contextmenu && (t.preventDefault(), e.disabled || ne(e.name), oe.value = e.name, de(t.clientX, t.clientY));
+			}), u.contextmenu && (t.preventDefault(), e.disabled || H(e.name), oe.value = e.name, de(t.clientX, t.clientY));
 		}
 		function me(e) {
 			if (!e || e.disabled) return;
@@ -1039,10 +1039,10 @@ var vt = ["src"], yt = ["innerHTML"], bt = /*#__PURE__*/ z({
 				name: t,
 				item: n
 			});
-			if (e.name === "close") return re(t);
-			if (e.name === "closeOthers") return W(t);
-			if (e.name === "closeAll") return G();
-			if (e.name === "refresh") return K(t);
+			if (e.name === "close") return ne(t);
+			if (e.name === "closeOthers") return G(t);
+			if (e.name === "closeAll") return K();
+			if (e.name === "refresh") return re(t);
 			d("menu-select", {
 				action: e.name,
 				name: t,
@@ -1050,11 +1050,11 @@ var vt = ["src"], yt = ["innerHTML"], bt = /*#__PURE__*/ z({
 			}), V("menu", t, e.name);
 		}
 		return s({
-			setActive: ne,
-			close: re,
-			closeOthers: W,
-			closeAll: G,
-			refresh: K,
+			setActive: H,
+			close: ne,
+			closeOthers: G,
+			closeAll: K,
+			refresh: re,
 			closeMenu: X
 		}), (n, s) => (x(), a("div", {
 			ref_key: "tabsEl",
@@ -1078,7 +1078,7 @@ var vt = ["src"], yt = ["innerHTML"], bt = /*#__PURE__*/ z({
 				title: e.title || e.name,
 				"aria-selected": String(e.name === S.value),
 				disabled: e.disabled,
-				onClick: (t) => H(e),
+				onClick: (t) => U(e),
 				onContextmenu: (t) => pe(e, t)
 			}, [
 				e.iconCls ? (x(), a("span", wt, O(e.iconCls), 1)) : i("", !0),
@@ -1091,7 +1091,7 @@ var vt = ["src"], yt = ["innerHTML"], bt = /*#__PURE__*/ z({
 					stroke: "currentColor",
 					"stroke-width": "1.8",
 					"stroke-linecap": "round",
-					onClick: (t) => U(e, t)
+					onClick: (t) => W(e, t)
 				}, [...s[1] ||= [o("path", { d: "M18 6 6 18M6 6l12 12" }, null, -1)]], 8, Et)) : i("", !0)
 			], 42, Ct))), 128)), D.value ? (x(), a("div", Dt, [E(n.$slots, "tool", {}, void 0, !0)])) : i("", !0)]),
 			o("div", Ot, [(x(!0), a(e, null, T(t.items, (e) => I((x(), a("div", {
@@ -1412,31 +1412,31 @@ var Vt = [
 			let i = z(e, n)?.lastName;
 			return (r.find((e) => e.name === i && !e.hidden) || r.find((e) => !e.hidden) || r[0]).name;
 		}
-		function ne(e, t) {
+		function H(e, t) {
 			if (!t?.parentName) return;
 			let n = z(e, t.parentName);
 			n && n.lastName !== t.name && (n.lastName = t.name);
 		}
-		function H(e, t) {
+		function U(e, t) {
 			let n = t?.parentName ? z(e, t.parentName) : null;
 			return n ? (n.hidden = !1, _t(e, n.name), !0) : !1;
 		}
-		function re(e) {
+		function ne(e) {
 			let t = u.regions?.[e]?.panels;
 			if (!t || !t.length) return {};
 			let n = L(e);
 			return t.find((e) => (e.name || "") === n) || t[0] || {};
 		}
-		function U(e) {
+		function W(e) {
 			let t = Bt(R(e), e);
 			return t.border === void 0 && (t.border = u.border), e === "center" && (t.min = !1), t;
 		}
-		function W(e) {
+		function G(e) {
 			let t = R(e)?.tab;
 			return t && typeof t == "object" ? t : null;
 		}
-		function G(e) {
-			let t = W(e);
+		function K(e) {
+			let t = G(e);
 			return t ? {
 				items: Array.isArray(t.items) ? t.items : [],
 				active: t.active || "",
@@ -1450,13 +1450,13 @@ var Vt = [
 				panelName: L(e) || ""
 			} : null;
 		}
-		function K(e) {
-			let t = re(e);
+		function re(e) {
+			let t = ne(e);
 			return t.split != null && !!t.split;
 		}
 		function q(e) {
-			let t = re(e);
-			return t.collapsible == null ? K(e) : !!t.collapsible;
+			let t = ne(e);
+			return t.collapsible == null ? re(e) : !!t.collapsible;
 		}
 		function ie(e) {
 			let t = R(e);
@@ -1623,7 +1623,7 @@ var Vt = [
 		}
 		let He = n(() => Ve("north")), Ue = n(() => Ve("south")), We = n(() => Ve("west")), Ge = n(() => Ve("east"));
 		function Je(e) {
-			return Se(e) ? K(e) || q(e) || ie(e) : !1;
+			return Se(e) ? re(e) || q(e) || ie(e) : !1;
 		}
 		function Ye(e) {
 			return !je(e);
@@ -1708,7 +1708,7 @@ var Vt = [
 			let i = t || $(e), a = j.value[e].panels, o = a.findIndex((e) => e.name === i);
 			if (o === -1) return !1;
 			let s = a[o];
-			return a.splice(o, 1), p("close", S(e, i)), j.value[e].active === i && (H(e, s) || (j.value[e].active = ee(e)[0]?.name || a[0]?.name || null)), !0;
+			return a.splice(o, 1), p("close", S(e, i)), j.value[e].active === i && (U(e, s) || (j.value[e].active = ee(e)[0]?.name || a[0]?.name || null)), !0;
 		}
 		function ft(e, t) {
 			let n = Q(t);
@@ -1732,7 +1732,7 @@ var Vt = [
 			if (!T.includes(e)) return !1;
 			if (!B(e)) return e === "center" || j.value[e].show ? !!j.value[e].show : (j.value[e].show = !0, !0);
 			let a = t || L(e) || ht(e), o = z(e, a);
-			return o ? (o.hidden = !1, ne(e, o), j.value[e].active = a, p("show", S(e, a, r)), !0) : !1;
+			return o ? (o.hidden = !1, H(e, o), j.value[e].active = a, p("show", S(e, a, r)), !0) : !1;
 		}
 		function vt(e, t, n) {
 			let r = Q(n);
@@ -1740,7 +1740,7 @@ var Vt = [
 			if (!T.includes(e)) return !1;
 			if (!B(e)) return e === "center" || !j.value[e].show ? !!j.value[e].show : (j.value[e].show = !1, !0);
 			let i = t || L(e) || ht(e), a = z(e, i);
-			return a ? (a.hidden = !0, p("hide", S(e, i)), L(e) === i && H(e, a), !0) : !1;
+			return a ? (a.hidden = !0, p("hide", S(e, i)), L(e) === i && U(e, a), !0) : !1;
 		}
 		function yt(e, t) {
 			let n = Q(t);
@@ -1967,11 +1967,11 @@ var Vt = [
 			refresh: en,
 			notifyPanel: gt,
 			notifyTab: tn,
-			tabPropsOf: G,
+			tabPropsOf: K,
 			getLayoutId: sn,
 			getParentLayoutId: cn,
 			getChildLayoutId: ln,
-			panelPropsOf: U,
+			panelPropsOf: W,
 			getSizes: () => ({ ...Y }),
 			getRootEl: () => un.value,
 			getPanelLayerEl: () => dn.value,
@@ -2013,13 +2013,13 @@ var Vt = [
 				}]),
 				"data-region": "north",
 				style: v(He.value)
-			}, [t.autoPanel && B("north") ? (x(), r(mt, _(m({ key: 0 }, U("north"))), {
-				default: F(() => [G("north") ? (x(), r(Mt, m({ key: 0 }, G("north"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
+			}, [t.autoPanel && B("north") ? (x(), r(mt, _(m({ key: 0 }, W("north"))), {
+				default: F(() => [K("north") ? (x(), r(Mt, m({ key: 0 }, K("north"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
 					name: "tool",
 					fn: F(() => [E(n.$slots, "tab-tool", {
 						region: "north",
 						item: R("north"),
-						tabs: W("north")?.items || []
+						tabs: G("north")?.items || []
 					}, void 0, !0)]),
 					key: "0"
 				} : void 0]), 1040, ["theme"])) : (x(), r(bt, {
@@ -2028,17 +2028,17 @@ var Vt = [
 				}, {
 					default: F(() => [E(n.$slots, `north:${L("north")}`, {
 						item: R("north"),
-						panelProps: U("north")
+						panelProps: W("north")
 					}, void 0, !0)]),
 					_: 3
 				}, 8, ["item"]))]),
 				_: 3
-			}, 16)) : B("north") ? (x(), a(e, { key: 1 }, [L("north") ? (x(), a("div", Ht, [G("north") ? (x(), r(Mt, m({ key: 0 }, G("north"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
+			}, 16)) : B("north") ? (x(), a(e, { key: 1 }, [L("north") ? (x(), a("div", Ht, [K("north") ? (x(), r(Mt, m({ key: 0 }, K("north"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
 				name: "tool",
 				fn: F(() => [E(n.$slots, "tab-tool", {
 					region: "north",
 					item: R("north"),
-					tabs: W("north")?.items || []
+					tabs: G("north")?.items || []
 				}, void 0, !0)]),
 				key: "0"
 			} : void 0]), 1040, ["theme"])) : (x(), r(bt, {
@@ -2047,15 +2047,15 @@ var Vt = [
 			}, {
 				default: F(() => [E(n.$slots, `north:${L("north")}`, {
 					item: R("north"),
-					panelProps: U("north")
+					panelProps: W("north")
 				}, () => [E(n.$slots, "north", {
 					item: R("north"),
-					panelProps: U("north")
+					panelProps: W("north")
 				}, void 0, !0)], !0)]),
 				_: 3
 			}, 8, ["item"]))])) : i("", !0)], 64)) : E(n.$slots, "north", {
 				item: R("north"),
-				panelProps: U("north")
+				panelProps: W("north")
 			}, void 0, !0, 2)], 6)) : i("", !0),
 			Je("north") ? (x(), r(ke, {
 				key: 1,
@@ -2064,7 +2064,7 @@ var Vt = [
 				variant: t.splitterVariant,
 				min: 24,
 				max: 200,
-				split: K("north"),
+				split: re("north"),
 				collapsible: q("north"),
 				"max-btn": ie("north"),
 				maxed: ye("north"),
@@ -2092,13 +2092,13 @@ var Vt = [
 				}]),
 				"data-region": "west",
 				style: v(We.value)
-			}, [t.autoPanel && B("west") ? (x(), r(mt, _(m({ key: 0 }, U("west"))), {
-				default: F(() => [G("west") ? (x(), r(Mt, m({ key: 0 }, G("west"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
+			}, [t.autoPanel && B("west") ? (x(), r(mt, _(m({ key: 0 }, W("west"))), {
+				default: F(() => [K("west") ? (x(), r(Mt, m({ key: 0 }, K("west"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
 					name: "tool",
 					fn: F(() => [E(n.$slots, "tab-tool", {
 						region: "west",
 						item: R("west"),
-						tabs: W("west")?.items || []
+						tabs: G("west")?.items || []
 					}, void 0, !0)]),
 					key: "0"
 				} : void 0]), 1040, ["theme"])) : (x(), r(bt, {
@@ -2107,17 +2107,17 @@ var Vt = [
 				}, {
 					default: F(() => [E(n.$slots, `west:${L("west")}`, {
 						item: R("west"),
-						panelProps: U("west")
+						panelProps: W("west")
 					}, void 0, !0)]),
 					_: 3
 				}, 8, ["item"]))]),
 				_: 3
-			}, 16)) : B("west") ? (x(), a(e, { key: 1 }, [L("west") ? (x(), a("div", Ut, [G("west") ? (x(), r(Mt, m({ key: 0 }, G("west"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
+			}, 16)) : B("west") ? (x(), a(e, { key: 1 }, [L("west") ? (x(), a("div", Ut, [K("west") ? (x(), r(Mt, m({ key: 0 }, K("west"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
 				name: "tool",
 				fn: F(() => [E(n.$slots, "tab-tool", {
 					region: "west",
 					item: R("west"),
-					tabs: W("west")?.items || []
+					tabs: G("west")?.items || []
 				}, void 0, !0)]),
 				key: "0"
 			} : void 0]), 1040, ["theme"])) : (x(), r(bt, {
@@ -2126,15 +2126,15 @@ var Vt = [
 			}, {
 				default: F(() => [E(n.$slots, `west:${L("west")}`, {
 					item: R("west"),
-					panelProps: U("west")
+					panelProps: W("west")
 				}, () => [E(n.$slots, "west", {
 					item: R("west"),
-					panelProps: U("west")
+					panelProps: W("west")
 				}, void 0, !0)], !0)]),
 				_: 3
 			}, 8, ["item"]))])) : i("", !0)], 64)) : E(n.$slots, "west", {
 				item: R("west"),
-				panelProps: U("west")
+				panelProps: W("west")
 			}, void 0, !0, 2)], 6)) : i("", !0),
 			Je("west") ? (x(), r(ke, {
 				key: 3,
@@ -2143,7 +2143,7 @@ var Vt = [
 				variant: t.splitterVariant,
 				min: A(64),
 				max: 800,
-				split: K("west"),
+				split: re("west"),
 				collapsible: q("west"),
 				"max-btn": ie("west"),
 				maxed: ye("west"),
@@ -2164,13 +2164,13 @@ var Vt = [
 				"collapsed",
 				"hidden"
 			])) : i("", !0),
-			o("main", Wt, [t.autoPanel && B("center") ? (x(), r(mt, _(m({ key: 0 }, U("center"))), {
-				default: F(() => [G("center") ? (x(), r(Mt, m({ key: 0 }, G("center"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
+			o("main", Wt, [t.autoPanel && B("center") ? (x(), r(mt, _(m({ key: 0 }, W("center"))), {
+				default: F(() => [K("center") ? (x(), r(Mt, m({ key: 0 }, K("center"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
 					name: "tool",
 					fn: F(() => [E(n.$slots, "tab-tool", {
 						region: "center",
 						item: R("center"),
-						tabs: W("center")?.items || []
+						tabs: G("center")?.items || []
 					}, void 0, !0)]),
 					key: "0"
 				} : void 0]), 1040, ["theme"])) : (x(), r(bt, {
@@ -2179,17 +2179,17 @@ var Vt = [
 				}, {
 					default: F(() => [E(n.$slots, `center:${L("center")}`, {
 						item: R("center"),
-						panelProps: U("center")
+						panelProps: W("center")
 					}, void 0, !0)]),
 					_: 3
 				}, 8, ["item"]))]),
 				_: 3
-			}, 16)) : B("center") ? (x(), a(e, { key: 1 }, [L("center") ? (x(), a("div", Gt, [G("center") ? (x(), r(Mt, m({ key: 0 }, G("center"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
+			}, 16)) : B("center") ? (x(), a(e, { key: 1 }, [L("center") ? (x(), a("div", Gt, [K("center") ? (x(), r(Mt, m({ key: 0 }, K("center"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
 				name: "tool",
 				fn: F(() => [E(n.$slots, "tab-tool", {
 					region: "center",
 					item: R("center"),
-					tabs: W("center")?.items || []
+					tabs: G("center")?.items || []
 				}, void 0, !0)]),
 				key: "0"
 			} : void 0]), 1040, ["theme"])) : (x(), r(bt, {
@@ -2198,10 +2198,10 @@ var Vt = [
 			}, {
 				default: F(() => [E(n.$slots, `center:${L("center")}`, {
 					item: R("center"),
-					panelProps: U("center")
+					panelProps: W("center")
 				}, () => [E(n.$slots, "default", {
 					item: R("center"),
-					panelProps: U("center")
+					panelProps: W("center")
 				}, void 0, !0)], !0)]),
 				_: 3
 			}, 8, ["item"]))])) : i("", !0)], 64)) : E(n.$slots, "default", {}, void 0, !0, 2)]),
@@ -2212,7 +2212,7 @@ var Vt = [
 				variant: t.splitterVariant,
 				min: 60,
 				max: 800,
-				split: K("east"),
+				split: re("east"),
 				collapsible: q("east"),
 				"max-btn": ie("east"),
 				maxed: ye("east"),
@@ -2240,13 +2240,13 @@ var Vt = [
 				}]),
 				"data-region": "east",
 				style: v(Ge.value)
-			}, [t.autoPanel && B("east") ? (x(), r(mt, _(m({ key: 0 }, U("east"))), {
-				default: F(() => [G("east") ? (x(), r(Mt, m({ key: 0 }, G("east"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
+			}, [t.autoPanel && B("east") ? (x(), r(mt, _(m({ key: 0 }, W("east"))), {
+				default: F(() => [K("east") ? (x(), r(Mt, m({ key: 0 }, K("east"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
 					name: "tool",
 					fn: F(() => [E(n.$slots, "tab-tool", {
 						region: "east",
 						item: R("east"),
-						tabs: W("east")?.items || []
+						tabs: G("east")?.items || []
 					}, void 0, !0)]),
 					key: "0"
 				} : void 0]), 1040, ["theme"])) : (x(), r(bt, {
@@ -2255,17 +2255,17 @@ var Vt = [
 				}, {
 					default: F(() => [E(n.$slots, `east:${L("east")}`, {
 						item: R("east"),
-						panelProps: U("east")
+						panelProps: W("east")
 					}, void 0, !0)]),
 					_: 3
 				}, 8, ["item"]))]),
 				_: 3
-			}, 16)) : B("east") ? (x(), a(e, { key: 1 }, [L("east") ? (x(), a("div", Kt, [G("east") ? (x(), r(Mt, m({ key: 0 }, G("east"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
+			}, 16)) : B("east") ? (x(), a(e, { key: 1 }, [L("east") ? (x(), a("div", Kt, [K("east") ? (x(), r(Mt, m({ key: 0 }, K("east"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
 				name: "tool",
 				fn: F(() => [E(n.$slots, "tab-tool", {
 					region: "east",
 					item: R("east"),
-					tabs: W("east")?.items || []
+					tabs: G("east")?.items || []
 				}, void 0, !0)]),
 				key: "0"
 			} : void 0]), 1040, ["theme"])) : (x(), r(bt, {
@@ -2274,15 +2274,15 @@ var Vt = [
 			}, {
 				default: F(() => [E(n.$slots, `east:${L("east")}`, {
 					item: R("east"),
-					panelProps: U("east")
+					panelProps: W("east")
 				}, () => [E(n.$slots, "east", {
 					item: R("east"),
-					panelProps: U("east")
+					panelProps: W("east")
 				}, void 0, !0)], !0)]),
 				_: 3
 			}, 8, ["item"]))])) : i("", !0)], 64)) : E(n.$slots, "east", {
 				item: R("east"),
-				panelProps: U("east")
+				panelProps: W("east")
 			}, void 0, !0, 2)], 6)) : i("", !0),
 			Je("south") ? (x(), r(ke, {
 				key: 6,
@@ -2291,7 +2291,7 @@ var Vt = [
 				variant: t.splitterVariant,
 				min: 16,
 				max: 120,
-				split: K("south"),
+				split: re("south"),
 				collapsible: q("south"),
 				"max-btn": ie("south"),
 				maxed: ye("south"),
@@ -2319,13 +2319,13 @@ var Vt = [
 				}]),
 				"data-region": "south",
 				style: v(Ue.value)
-			}, [t.autoPanel && B("south") ? (x(), r(mt, _(m({ key: 0 }, U("south"))), {
-				default: F(() => [G("south") ? (x(), r(Mt, m({ key: 0 }, G("south"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
+			}, [t.autoPanel && B("south") ? (x(), r(mt, _(m({ key: 0 }, W("south"))), {
+				default: F(() => [K("south") ? (x(), r(Mt, m({ key: 0 }, K("south"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
 					name: "tool",
 					fn: F(() => [E(n.$slots, "tab-tool", {
 						region: "south",
 						item: R("south"),
-						tabs: W("south")?.items || []
+						tabs: G("south")?.items || []
 					}, void 0, !0)]),
 					key: "0"
 				} : void 0]), 1040, ["theme"])) : (x(), r(bt, {
@@ -2334,17 +2334,17 @@ var Vt = [
 				}, {
 					default: F(() => [E(n.$slots, `south:${L("south")}`, {
 						item: R("south"),
-						panelProps: U("south")
+						panelProps: W("south")
 					}, void 0, !0)]),
 					_: 3
 				}, 8, ["item"]))]),
 				_: 3
-			}, 16)) : B("south") ? (x(), a(e, { key: 1 }, [L("south") ? (x(), a("div", qt, [G("south") ? (x(), r(Mt, m({ key: 0 }, G("south"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
+			}, 16)) : B("south") ? (x(), a(e, { key: 1 }, [L("south") ? (x(), a("div", qt, [K("south") ? (x(), r(Mt, m({ key: 0 }, K("south"), { theme: t.theme }), s({ _: 2 }, [n.$slots["tab-tool"] ? {
 				name: "tool",
 				fn: F(() => [E(n.$slots, "tab-tool", {
 					region: "south",
 					item: R("south"),
-					tabs: W("south")?.items || []
+					tabs: G("south")?.items || []
 				}, void 0, !0)]),
 				key: "0"
 			} : void 0]), 1040, ["theme"])) : (x(), r(bt, {
@@ -2353,15 +2353,15 @@ var Vt = [
 			}, {
 				default: F(() => [E(n.$slots, `south:${L("south")}`, {
 					item: R("south"),
-					panelProps: U("south")
+					panelProps: W("south")
 				}, () => [E(n.$slots, "south", {
 					item: R("south"),
-					panelProps: U("south")
+					panelProps: W("south")
 				}, void 0, !0)], !0)]),
 				_: 3
 			}, 8, ["item"]))])) : i("", !0)], 64)) : E(n.$slots, "south", {
 				item: R("south"),
-				panelProps: U("south")
+				panelProps: W("south")
 			}, void 0, !0, 2)], 6)) : i("", !0),
 			o("div", {
 				ref_key: "panelLayerEl",
@@ -2544,28 +2544,28 @@ var Vt = [
 				refresh: t.refresh
 			};
 		}
-		function ne(e) {
+		function H(e) {
 			return {
 				split: e.split == null ? c.split : !!e.split,
 				collapsible: e.collapsible == null ? c.collapsible : !!e.collapsible
 			};
 		}
-		function H(e) {
-			return ne(e.cells[0] || {});
+		function U(e) {
+			return H(e.cells[0] || {});
 		}
-		let re = n(() => l.value ? "v-left" : "h-top"), U = n(() => l.value ? "h-top" : "v-left");
-		function W(e) {
+		let ne = n(() => l.value ? "v-left" : "h-top"), W = n(() => l.value ? "h-top" : "v-left");
+		function G(e) {
 			O[e] = !O[e];
 		}
-		function G(e) {
+		function K(e) {
 			k[e] = !0;
 		}
-		function K(e) {
+		function re(e) {
 			delete k[e];
 		}
 		function q(e) {
 			let t = e._key;
-			k[t] ? K(t) : G(t);
+			k[t] ? re(t) : K(t);
 		}
 		function ie(e) {
 			let t = ee(e);
@@ -2582,7 +2582,7 @@ var Vt = [
 			p.value && (p.value = null, h.value = "center", f("restore", { key: null }));
 		}
 		function oe(e, t) {
-			return e === "max" ? ie(t) : e === "restore" ? ae() : (e === "min" || e === "close") && (G(t), f("close", { key: t })), !1;
+			return e === "max" ? ie(t) : e === "restore" ? ae() : (e === "min" || e === "close") && (K(t), f("close", { key: t })), !1;
 		}
 		function J(e, t) {
 			t && (j[e] = t);
@@ -2624,9 +2624,9 @@ var Vt = [
 		let fe = {
 			max: ie,
 			restore: ae,
-			hide: G,
-			show: K,
-			toggleLine: W,
+			hide: K,
+			show: re,
+			toggleLine: G,
 			toggleCell: q,
 			maxed: (e) => !!(P.value && p.value.key === e),
 			notifyPanel: oe
@@ -2646,12 +2646,12 @@ var Vt = [
 			"data-layout-id": A(N)
 		}, [(x(!0), a(e, null, T(z.value, (n, o) => (x(), a(e, { key: n.idx }, [!P.value && o > 0 ? (x(), r(ke, {
 			key: 0,
-			direction: re.value,
+			direction: ne.value,
 			min: Qt,
 			max: $t,
-			split: H(z.value[o - 1]).split,
-			collapsible: H(z.value[o - 1]).collapsible,
-			"next-collapsible": H(n).collapsible,
+			split: U(z.value[o - 1]).split,
+			collapsible: U(z.value[o - 1]).collapsible,
+			"next-collapsible": U(n).collapsible,
 			"max-btn": !1,
 			dual: !0,
 			collapsed: !!O[z.value[o - 1].idx],
@@ -2659,8 +2659,8 @@ var Vt = [
 			onDragStart: (e) => Y(z.value[o - 1].idx, e),
 			onDragMove: (e) => le(z.value[o - 1].idx, e),
 			onDragEnd: X,
-			onToggle: (e) => W(z.value[o - 1].idx),
-			onToggleNext: (e) => W(n.idx)
+			onToggle: (e) => G(z.value[o - 1].idx),
+			onToggleNext: (e) => G(n.idx)
 		}, null, 8, [
 			"direction",
 			"split",
@@ -2680,12 +2680,12 @@ var Vt = [
 			ref: (e) => J(n.idx, e)
 		}, [(x(!0), a(e, null, T(n.cells, (o, s) => (x(), a(e, { key: o._key }, [!P.value && s > 0 ? (x(), r(ke, {
 			key: 0,
-			direction: U.value,
+			direction: W.value,
 			min: 24,
 			max: $t,
-			split: ne(n.cells[s - 1]).split,
-			collapsible: ne(n.cells[s - 1]).collapsible,
-			"next-collapsible": ne(o).collapsible,
+			split: H(n.cells[s - 1]).split,
+			collapsible: H(n.cells[s - 1]).collapsible,
+			"next-collapsible": H(o).collapsible,
 			"max-btn": !1,
 			dual: !0,
 			collapsed: !!k[n.cells[s - 1]._key],
@@ -3124,18 +3124,18 @@ var Vt = [
 			I &&= (I.style.position = L, null);
 		}
 		P(() => u.container, () => {
-			A.value = k(), z(), N(), H();
+			A.value = k(), z(), N(), U();
 		}), P(() => u.visible, (e) => {
 			e && h(() => {
-				N(), H();
+				N(), U();
 			});
 		}), b(() => {
-			z(), N(), H(), window.addEventListener("resize", B), window.addEventListener("scroll", V, !0);
+			z(), N(), U(), window.addEventListener("resize", B), window.addEventListener("scroll", V, !0);
 		}), y(() => {
 			window.removeEventListener("resize", B), window.removeEventListener("scroll", V, !0), ee();
 		});
 		function B() {
-			N(), H();
+			N(), U();
 		}
 		function V() {
 			u.fixed || N();
@@ -3143,7 +3143,7 @@ var Vt = [
 		function te(e, t, n) {
 			return Math.max(t, Math.min(n, e));
 		}
-		function ne(e, t) {
+		function H(e, t) {
 			if (e == null || e === "") return null;
 			if (typeof e == "number") return e;
 			let n = String(e).trim();
@@ -3152,10 +3152,10 @@ var Vt = [
 			let r = parseFloat(n);
 			return Number.isFinite(r) ? r : null;
 		}
-		function H() {
+		function U() {
 			let e = j.value || M(), t = D.w, n = D.h, r = u.offset;
 			if (r && typeof r == "object" && !Array.isArray(r)) {
-				let i = ne(r.top, e.height), a = ne(r.left, e.width), o = ne(r.right, e.width), s = ne(r.bottom, e.height);
+				let i = H(r.top, e.height), a = H(r.left, e.width), o = H(r.right, e.width), s = H(r.bottom, e.height);
 				a == null ? o == null ? T.left = Math.max(0, (e.width - t) / 2) : T.left = Math.max(0, e.width - t - o) : T.left = a, i == null ? s == null ? T.top = Math.max(0, (e.height - n) / 2) : T.top = Math.max(0, e.height - n - s) : T.top = i;
 				return;
 			}
@@ -3164,7 +3164,7 @@ var Vt = [
 				return;
 			}
 			if (typeof r == "string" && /^\d+(\.\d+)?(px|%)?$/.test(r.trim())) {
-				let i = ne(r, e.height) || 0;
+				let i = H(r, e.height) || 0;
 				T.left = Math.max(0, (e.width - t) / 2), T.top = te(i, 0, Math.max(0, e.height - n));
 				return;
 			}
@@ -3196,20 +3196,20 @@ var Vt = [
 			}
 			T.left = Math.max(0, a), T.top = Math.max(0, i);
 		}
-		P(() => u.offset, () => H()), P(() => [u.width, u.height], () => h(H));
-		function re() {
+		P(() => u.offset, () => U()), P(() => [u.width, u.height], () => h(U));
+		function ne() {
 			if (!u.shade) return;
 			let e = j.value || M();
 			T.left = Math.max(0, Math.round((e.width - D.w) / 2)), T.top = Math.max(0, Math.round((e.height - D.h) / 2));
 		}
 		b(() => {
-			u.shade && re();
+			u.shade && ne();
 		}), P(() => u.visible, (e) => {
-			e && u.shade && re();
+			e && u.shade && ne();
 		}), P(() => u.shade, (e) => {
-			e && u.visible && re();
+			e && u.visible && ne();
 		});
-		let U = n(() => {
+		let W = n(() => {
 			let e = u.shade;
 			return e === !0 || e === "" || e == null ? {} : typeof e == "number" ? { opacity: e } : typeof e == "string" && /^\d+(\.\d+)?%?$/.test(e) ? { opacity: parseFloat(e) } : {};
 		});
@@ -3218,14 +3218,14 @@ var Vt = [
 		}), y(() => {
 			document.body.style.overflow = "";
 		});
-		let W = 0, G = 0, K = 0, q = 0;
+		let G = 0, K = 0, re = 0, q = 0;
 		function ie(e) {
-			!_.value && u.move && (e.preventDefault(), e.stopPropagation(), m.value = !0, W = e.clientX, G = e.clientY, K = T.left ?? 0, q = T.top ?? 0, document.addEventListener("mousemove", ae), document.addEventListener("mouseup", oe));
+			!_.value && u.move && (e.preventDefault(), e.stopPropagation(), m.value = !0, G = e.clientX, K = e.clientY, re = T.left ?? 0, q = T.top ?? 0, document.addEventListener("mousemove", ae), document.addEventListener("mouseup", oe));
 		}
 		function ae(e) {
 			if (!m.value) return;
 			let t = M(), n = D.w, r = D.h;
-			T.left = te(K + (e.clientX - W), 0, Math.max(0, t.width - n)), T.top = te(q + (e.clientY - G), 0, Math.max(0, t.height - r)), d("move", {
+			T.left = te(re + (e.clientX - G), 0, Math.max(0, t.width - n)), T.top = te(q + (e.clientY - K), 0, Math.max(0, t.height - r)), d("move", {
 				left: T.left,
 				top: T.top
 			});
@@ -3287,7 +3287,7 @@ var Vt = [
 		}), (n, c) => (x(), r(t, { to: s.container || "body" }, [s.visible && s.shade ? (x(), a("div", {
 			key: 0,
 			class: "my-float-panel__mask",
-			style: v([ge.value, U.value]),
+			style: v([ge.value, W.value]),
 			onClick: me
 		}, null, 4)) : i("", !0), s.visible ? (x(), a("div", {
 			key: 1,
@@ -3645,6 +3645,16 @@ var Vt = [
 				desc: "布局 id 体系（用于嵌套布局转发）。"
 			},
 			{
+				sig: "panelPropsOf(region) / tabPropsOf(region)",
+				ret: "Object | null",
+				desc: "从当前激活面板 item 挑出可 v-bind 的 MyPanel 参数集 / MyTabs 参数集（自定义面板渲染时用，过滤 split / initSize 等布局专用键）。"
+			},
+			{
+				sig: "getRootEl() / getPanelLayerEl()",
+				ret: "HTMLElement | null",
+				desc: "布局根元素 / 面板悬浮层元素（外挂浮层挂载定位用）。"
+			},
+			{
 				sig: "getSizes()",
 				ret: "Object",
 				desc: "当前区域尺寸快照 { north, south, west, east }。"
@@ -3866,6 +3876,10 @@ var Vt = [
 			name: "north / west / east / south / default",
 			scope: "{ item, panelProps }",
 			desc: "透传给 MyBorderLayout 的同名区域插槽。"
+		}, {
+			name: "tab-tool",
+			scope: "{ region, item, tabs }",
+			desc: "透传给 MyBorderLayout 的标签栏尾部工具栏插槽。"
 		}]
 	},
 	{
@@ -4009,6 +4023,12 @@ var Vt = [
 				type: "Boolean",
 				default: "false",
 				desc: "是否显示刷新按钮。"
+			},
+			{
+				name: "nav",
+				type: "Boolean",
+				default: "false",
+				desc: "header 导航按钮（仅布局区域内生效）：有上级（parentName）显示「后退」，有下级显示「前进」。"
 			}
 		],
 		emits: [
@@ -4456,9 +4476,9 @@ var Vt = [
 			},
 			{
 				name: "shade",
-				type: "Boolean | Number",
+				type: "Boolean | Number | String",
 				default: "false",
-				desc: "模态遮罩：true=默认遮罩；数字=透明度；false=无遮罩（带遮罩时自动居中）。"
+				desc: "模态遮罩：true=默认遮罩；数字 / 数字字符串=透明度；false=无遮罩（带遮罩时自动居中）。"
 			},
 			{
 				name: "shadeClose",
@@ -5161,6 +5181,304 @@ var Vt = [
 		slots: []
 	},
 	{
+		name: "MyTree",
+		desc: "通用树：data 数据绑定（nodeKey / labelKey / childrenKey 可换字段名）、type 类型徽章、iconCls 节点图标、右键菜单、复选父子级联、懒加载。展开 / 加载状态缓存随 data 变更同步清理。",
+		props: [
+			{
+				name: "data",
+				type: "Array",
+				default: "[]",
+				desc: "树数据：[{ id, label, type?, data?, children?, isLeaf?, iconCls?, class? }]；data 绑定业务数据原样跟随节点返回。"
+			},
+			{
+				name: "nodeKey / labelKey / childrenKey",
+				type: "String",
+				default: "'id' / 'label' / 'children'",
+				desc: "节点 id / 标题 / 子节点字段名。"
+			},
+			{
+				name: "selected",
+				type: "String | Number",
+				default: "null",
+				desc: "当前选中节点 id（null = 由组件内部维护，v-model:selected）。"
+			},
+			{
+				name: "defaultExpandAll",
+				type: "Boolean",
+				default: "false",
+				desc: "初始展开全部（data 变更后新增节点同样展开）。"
+			},
+			{
+				name: "defaultExpandedKeys",
+				type: "Array",
+				default: "[]",
+				desc: "初始展开的节点 id 数组。"
+			},
+			{
+				name: "lazy",
+				type: "Boolean",
+				default: "false",
+				desc: "懒加载开关：未加载节点显示展开箭头，首次展开时调用 load。"
+			},
+			{
+				name: "load",
+				type: "Function",
+				default: "null",
+				desc: "懒加载函数：(node, resolve) => void；resolve(children) 注入子节点，resolve([]) 后节点退化为叶子。"
+			},
+			{
+				name: "menu",
+				type: "Array",
+				default: "null",
+				desc: "右键菜单项 [{ name, title, divided?, disabled?, handler? }]；空 = 只发 node-contextmenu。打开前先选中该节点。"
+			},
+			{
+				name: "checkable",
+				type: "Boolean",
+				default: "false",
+				desc: "复选框列（多选）：父子级联（勾父全选子、子决定父半选）。"
+			},
+			{
+				name: "checkStrictly",
+				type: "Boolean",
+				default: "false",
+				desc: "true = 父子勾选各自独立（关闭级联）。"
+			},
+			{
+				name: "checked",
+				type: "Array",
+				default: "null",
+				desc: "当前勾选节点 key 数组（null = 由组件内部维护，v-model:checked）。"
+			},
+			{
+				name: "selectableTypes",
+				type: "Array",
+				default: "null",
+				desc: "只允许选择 / 勾选这些类型（node.type）的节点；空 = 不限（其他类型复选框禁用）。"
+			},
+			{
+				name: "nodeClass",
+				type: "Function",
+				default: "null",
+				desc: "行附加 class：(node, depth) => string | object。"
+			},
+			{
+				name: "indent",
+				type: "Number",
+				default: "16",
+				desc: "层级缩进（像素）。"
+			},
+			{
+				name: "emptyText",
+				type: "String",
+				default: "''",
+				desc: "空态文案（empty 插槽优先）。"
+			},
+			{
+				name: "theme",
+				type: "String",
+				default: "''",
+				desc: "主题：空值继承父级。"
+			}
+		],
+		emits: [
+			{
+				name: "update:selected",
+				payload: "String | Number | null",
+				desc: "选中节点变化（v-model:selected）。"
+			},
+			{
+				name: "update:checked",
+				payload: "Array",
+				desc: "勾选变化（v-model:checked，key 数组）。"
+			},
+			{
+				name: "node-click",
+				payload: "node",
+				desc: "节点点击。"
+			},
+			{
+				name: "node-expand",
+				payload: "{ node, expanded }",
+				desc: "节点展开 / 收起。"
+			},
+			{
+				name: "node-contextmenu",
+				payload: "{ node, event }",
+				desc: "节点右键（无论是否配置菜单都先发）。"
+			},
+			{
+				name: "menu-select",
+				payload: "{ item, node }",
+				desc: "右键菜单自定义项被点击（菜单项自带 handler 时只走 handler({ node })）。"
+			},
+			{
+				name: "check-change",
+				payload: "{ keys, nodes }",
+				desc: "勾选变化（key 数组 + 节点数组）。"
+			}
+		],
+		methods: [
+			{
+				sig: "getNode(id)",
+				ret: "Object | null",
+				desc: "按 id 取节点（含 data / children 引用）。"
+			},
+			{
+				sig: "expand(id, expanded?)",
+				ret: "Boolean",
+				desc: "展开 / 收起节点（缺省展开）。"
+			},
+			{
+				sig: "getExpandedKeys()",
+				ret: "Array",
+				desc: "当前展开节点 key 数组。"
+			},
+			{
+				sig: "reload(id)",
+				ret: "Boolean",
+				desc: "重新懒加载该节点（清缓存后若处于展开态立即重取）。"
+			},
+			{
+				sig: "getSelectedNode()",
+				ret: "Object | null",
+				desc: "当前选中节点。"
+			},
+			{
+				sig: "getCheckedKeys() / getCheckedNodes()",
+				ret: "Array",
+				desc: "当前勾选的 key 数组 / 节点数组。"
+			},
+			{
+				sig: "setChecked(keys)",
+				ret: "void",
+				desc: "程序化设置勾选（级联模式下自动补齐 / 回退父链）。"
+			},
+			{
+				sig: "clearChecked()",
+				ret: "void",
+				desc: "清空勾选。"
+			}
+		],
+		slots: [
+			{
+				name: "node",
+				scope: "{ node, depth, selected }",
+				desc: "整行自定义节点渲染（替换默认图标 + 标题 + 徽章）。"
+			},
+			{
+				name: "row-end",
+				scope: "{ node, depth, selected }",
+				desc: "行尾区域（渲染按钮等自定义内容，追加在默认内容之后）。"
+			},
+			{
+				name: "menu",
+				scope: "{ items, node, run, close }",
+				desc: "自定义右键菜单（替换内置菜单渲染）。"
+			},
+			{
+				name: "empty",
+				scope: "—",
+				desc: "空态内容（覆盖 emptyText）。"
+			}
+		]
+	},
+	{
+		name: "MyTreeSelect",
+		desc: "树形选择器：trigger = dropdown（触发器下方浮层，实时提交）/ dialog（居中弹框，确定 / 取消暂存提交）两种形态。checkable 多选（复选框级联，value 为 key 数组）否则单选（value 为节点 key）。浮层宽高固定（panelWidth × panelHeight / dialogWidth × panelHeight），树区内部滚动，下拉浮层 fixed 贴触发器（下方空间不足向上翻、右缘不出视口），不受外层 overflow 裁剪。",
+		props: [
+			{
+				name: "data",
+				type: "Array",
+				default: "[]",
+				desc: "树数据（同 MyTree.data）。"
+			},
+			{
+				name: "nodeKey / labelKey / childrenKey",
+				type: "String",
+				default: "'id' / 'label' / 'children'",
+				desc: "节点 id / 标题 / 子节点字段名。"
+			},
+			{
+				name: "checkable",
+				type: "Boolean",
+				default: "false",
+				desc: "多选模式（复选框级联）；value 为 key 数组。"
+			},
+			{
+				name: "selectableTypes",
+				type: "Array",
+				default: "null",
+				desc: "只允许选择这些类型（node.type）的节点；空 = 不限。"
+			},
+			{
+				name: "lazy / load",
+				type: "Boolean / Function",
+				default: "false / null",
+				desc: "懒加载开关与函数（同 MyTree，透传）。"
+			},
+			{
+				name: "value",
+				type: "String | Number | Array",
+				default: "null",
+				desc: "当前值：单选为节点 key，多选为 key 数组（v-model:value）。"
+			},
+			{
+				name: "placeholder",
+				type: "String",
+				default: "'请选择'",
+				desc: "触发器占位文案。"
+			},
+			{
+				name: "trigger",
+				type: "String",
+				default: "'dropdown'",
+				desc: "展示形态：dropdown = 触发器下方浮层（实时提交）；dialog = 居中弹框（确定后提交）。"
+			},
+			{
+				name: "dialogTitle / dialogWidth",
+				type: "String / Number",
+				default: "'请选择节点' / 480",
+				desc: "弹框形态的标题与宽度。"
+			},
+			{
+				name: "panelWidth / panelHeight",
+				type: "Number",
+				default: "260 / 320",
+				desc: "浮层固定宽高（下拉用 panelWidth，弹框用 dialogWidth），树区内部滚动。"
+			},
+			{
+				name: "disabled",
+				type: "Boolean",
+				default: "false",
+				desc: "禁用触发器。"
+			},
+			{
+				name: "clearable",
+				type: "Boolean",
+				default: "true",
+				desc: "是否显示清空按钮。"
+			},
+			{
+				name: "theme",
+				type: "String",
+				default: "''",
+				desc: "主题：空值继承父级。"
+			}
+		],
+		emits: [{
+			name: "update:value",
+			payload: "String | Number | Array | null",
+			desc: "值变化（v-model:value）。"
+		}, {
+			name: "change",
+			payload: "单选 { value, node } / 多选 { value, nodes }",
+			desc: "值提交（下拉实时 / 弹框点确定）。"
+		}],
+		methods: [],
+		slots: []
+	},
+	{
 		name: "Composables（组合式函数）",
 		desc: "主题、布局注册表、面板参数归一化、数据列表筛选与分页、照片加载等工具。",
 		props: [],
@@ -5180,6 +5498,11 @@ var Vt = [
 				sig: "import { normalizePanelItem, toPanelProps, normalizeMaxType, REGION_DEFAULTS, PANEL_DEFAULTS, REGION_SHOW_DEFAULTS, REGION_SIZE_DEFAULTS } from '.../composables/panelItem.js'",
 				ret: "—",
 				desc: "面板 / 区域 item 参数工具：归一化与挑选可 v-bind 的面板参数。"
+			},
+			{
+				sig: "import { resolvePathComponent, isComponentPath } from '.../composables/componentRegistry.js'",
+				ret: "—",
+				desc: "组件路径解析：相对项目根目录的组件路径字符串（如 /src/views/Foo.vue）→ 懒加载异步组件（item.component 与 open(item) 支持）。"
 			},
 			{
 				sig: "import { useGridFilter } from '.../composables/useGridFilter.js'",
@@ -5775,15 +6098,15 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 			let r = Number(n);
 			return Number.isFinite(r) && String(n).trim() !== "" ? r : String(n);
 		}
-		let { columns: D, tableWidth: k, dragKey: j, dragOverKey: M, onHeaderDragStart: N, onHeaderDragOver: F, onHeaderDrop: I, onHeaderDragEnd: L, resizing: z, onResizerDown: ee, sortKey: B, sortDir: V, onHeaderClick: te, headerTitle: ne, ariaSortOf: H, sortRows: re, resetSort: U } = Fn(f, { sortValue: (e, t) => u.sortValue ? u.sortValue(e, t) : C(e, t) });
+		let { columns: D, tableWidth: k, dragKey: j, dragOverKey: M, onHeaderDragStart: N, onHeaderDragOver: F, onHeaderDrop: I, onHeaderDragEnd: L, resizing: z, onResizerDown: ee, sortKey: B, sortDir: V, onHeaderClick: te, headerTitle: H, ariaSortOf: U, sortRows: ne, resetSort: W } = Fn(f, { sortValue: (e, t) => u.sortValue ? u.sortValue(e, t) : C(e, t) });
 		P([B, V], () => d("sort-change", {
 			key: B.value,
 			dir: V.value
 		})), P(D, (e) => d("columns-change", e.map((e) => ({ ...e }))), { deep: !0 });
-		let W = n(() => u.server ? u.rows : re(u.rows)), { page: G, pageSize: K, total: q, offset: ie, rows: ae, reset: oe } = Rn(W, {
+		let G = n(() => u.server ? u.rows : ne(u.rows)), { page: K, pageSize: re, total: q, offset: ie, rows: ae, reset: oe } = Rn(G, {
 			pageSize: u.pageSize,
 			resetKeys: [B, V]
-		}), J = n(() => u.server ? u.rows : u.pager ? ae.value : W.value), se = n(() => u.server ? u.total : q.value), ce = n(() => u.server ? (G.value - 1) * K.value : ie.value), Y = n(() => k.value + (u.selection ? 36 : 0) + (u.index ? 48 : 0)), le = n(() => u.index), ue = w(null), de = w(null), X = w(0), Z = null;
+		}), J = n(() => u.server ? u.rows : u.pager ? ae.value : G.value), se = n(() => u.server ? u.total : q.value), ce = n(() => u.server ? (K.value - 1) * re.value : ie.value), Y = n(() => k.value + (u.selection ? 36 : 0) + (u.index ? 48 : 0)), le = n(() => u.index), ue = w(null), de = w(null), X = w(0), Z = null;
 		function fe() {
 			let e = de.value;
 			X.value = e ? Math.max(0, e.offsetWidth - e.clientWidth) : 0;
@@ -5829,54 +6152,59 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 				"is-fixed-edge": e.key === ye.value.firstRight
 			} : null;
 		}
-		let Se = w(/* @__PURE__ */ new Set());
-		function Ce(e) {
-			return Se.value.has(Me(e));
+		let Se = w(/* @__PURE__ */ new Set()), Ce = n(() => {
+			if (u.server) return null;
+			let e = /* @__PURE__ */ new Set();
+			for (let t of u.rows || []) e.add(Pe(t));
+			return e;
+		}), we = n(() => Ce.value ? [...Se.value].filter((e) => Ce.value.has(e)) : [...Se.value]);
+		function Te(e) {
+			return Se.value.has(Pe(e));
 		}
-		let we = n(() => J.value.some((e) => Ce(e))), Te = n(() => J.value.length > 0 && J.value.every((e) => Ce(e)));
-		function Ee() {
+		let Ee = n(() => J.value.some((e) => Te(e))), De = n(() => J.value.length > 0 && J.value.every((e) => Te(e)));
+		function Oe() {
 			d("selection-change", {
-				keys: [...Se.value],
-				rows: De.value
+				keys: we.value,
+				rows: ke.value
 			});
 		}
-		let De = n(() => (u.rows || []).filter((e) => Se.value.has(Me(e))));
-		function Oe(e) {
-			let t = Me(e), n = new Set(Se.value);
-			n.has(t) ? n.delete(t) : n.add(t), Se.value = n, Ee();
-		}
-		function ke() {
-			let e = new Set(Se.value);
-			Te.value ? J.value.forEach((t) => e.delete(Me(t))) : J.value.forEach((t) => e.add(Me(t))), Se.value = e, Ee();
-		}
+		let ke = n(() => (u.rows || []).filter((e) => Se.value.has(Pe(e))));
 		function Ae(e) {
-			G.value = e, d("page-change", e);
+			let t = Pe(e), n = new Set(Se.value);
+			n.has(t) ? n.delete(t) : n.add(t), Se.value = n, Oe();
 		}
-		function je(e) {
-			K.value = e, d("size-change", e);
+		function je() {
+			let e = new Set(Se.value);
+			De.value ? J.value.forEach((t) => e.delete(Pe(t))) : J.value.forEach((t) => e.add(Pe(t))), Se.value = e, Oe();
 		}
 		function Me(e) {
+			K.value = e, d("page-change", e);
+		}
+		function Ne(e) {
+			re.value = e, d("size-change", e);
+		}
+		function Pe(e) {
 			let t = typeof u.rowKey == "function" ? u.rowKey(e) : e?.[u.rowKey];
 			return t == null ? "" : String(t);
 		}
-		function Ne(e, t) {
+		function Fe(e, t) {
 			let n = [];
-			u.selectedKey != null && Me(e) === String(u.selectedKey) && n.push("is-selected"), u.selection && Ce(e) && n.push("is-checked");
+			u.selectedKey != null && Pe(e) === String(u.selectedKey) && n.push("is-selected"), u.selection && Te(e) && n.push("is-checked");
 			let r = u.rowClass?.(e, t);
 			return r && n.push(r), n;
 		}
-		function Pe(e, t) {
+		function Ie(e, t) {
 			let n = e?.[t.key];
 			return n == null || n === "" ? "—" : String(n);
 		}
 		return s({
-			resetSort: U,
+			resetSort: W,
 			resetPage: oe,
 			getColumns: () => D.value.map((e) => ({ ...e })),
-			getSelection: () => De.value.slice(),
-			getSelectionKeys: () => [...Se.value],
+			getSelection: () => ke.value.slice(),
+			getSelectionKeys: () => we.value,
 			clearSelection: () => {
-				Se.value = /* @__PURE__ */ new Set(), Ee();
+				Se.value = /* @__PURE__ */ new Set(), Oe();
 			}
 		}), (n, s) => (x(), a("div", { class: g(["my-grid-list", { "is-resizing": !!A(z) }]) }, [
 			n.$slots.toolbar ? (x(), a("div", Xn, [E(n.$slots, "toolbar", {}, void 0, !0)])) : i("", !0),
@@ -5906,10 +6234,10 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 					class: "row-check",
 					title: "全选当页",
 					"aria-label": "全选当页",
-					checked: Te.value,
-					indeterminate: we.value && !Te.value,
+					checked: De.value,
+					indeterminate: Ee.value && !De.value,
 					onClick: s[0] ||= R(() => {}, ["stop"]),
-					onChange: ke
+					onChange: je
 				}, null, 40, rr)], 10, nr)) : i("", !0),
 				le.value && r === 0 ? (x(), a("th", {
 					key: 1,
@@ -5932,8 +6260,8 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 					colspan: e.colspan > 1 ? e.colspan : void 0,
 					rowspan: e.rowspan > 1 ? e.rowspan : void 0,
 					draggable: S.value && !e.group && !e.col.fixed ? "true" : "false",
-					title: A(ne)(e.col),
-					"aria-sort": e.group ? void 0 : A(H)(e.col),
+					title: A(H)(e.col),
+					"aria-sort": e.group ? void 0 : A(U)(e.col),
 					onClick: (n) => !e.group && t.sortable ? A(te)(e.col) : null,
 					onDragstart: (t) => e.col.fixed ? null : A(N)(t, e.col),
 					onDragover: (t) => e.col.fixed ? null : A(F)(t, e.col),
@@ -5967,8 +6295,8 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 					style: v({ width: `${e.width}px` })
 				}, null, 4))), 128))
 			]), o("tbody", null, [(x(!0), a(e, null, T(J.value, (r, c) => (x(), a("tr", {
-				key: Me(r),
-				class: g(Ne(r, c)),
+				key: Pe(r),
+				class: g(Fe(r, c)),
 				onClick: (e) => d("row-click", r, c)
 			}, [
 				t.selection ? (x(), a("td", {
@@ -5980,8 +6308,8 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 					type: "checkbox",
 					class: "row-check",
 					"aria-label": `选择第 ${c + 1} 行`,
-					checked: Ce(r),
-					onChange: (e) => Oe(r)
+					checked: Te(r),
+					onChange: (e) => Ae(r)
 				}, null, 40, fr)], 2)) : i("", !0),
 				le.value ? (x(), a("td", {
 					key: 1,
@@ -5996,17 +6324,17 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 					row: r,
 					value: r?.[e.key],
 					index: c
-				}, () => [l(O(Pe(r, e)), 1)], !0)], 6))), 128))
+				}, () => [l(O(Ie(r, e)), 1)], !0)], 6))), 128))
 			], 10, dr))), 128))])], 4)], 544)])) : (x(), a("div", Qn, [E(n.$slots, "empty", {}, () => [l(O(t.emptyText || "暂无数据"), 1)], !0)])), t.loading ? (x(), a("div", pr, [...s[4] ||= [o("span", { class: "my-grid-list__loading-spin" }, null, -1), o("span", null, "加载中…", -1)]])) : i("", !0)]),
 			t.pager ? (x(), r(Yn, {
 				key: 1,
 				total: se.value,
-				page: A(G),
-				"page-size": A(K),
+				page: A(K),
+				"page-size": A(re),
 				"page-sizes": t.pageSizes,
 				disabled: t.loading,
-				"onUpdate:page": Ae,
-				"onUpdate:pageSize": je
+				"onUpdate:page": Me,
+				"onUpdate:pageSize": Ne
 			}, null, 8, [
 				"total",
 				"page",
@@ -6016,7 +6344,7 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 			])) : i("", !0)
 		], 2));
 	}
-}, [["__scopeId", "data-v-07e16d27"]]), hr = { class: "my-grid-filter" }, gr = { class: "mgf-toolbar" }, _r = [
+}, [["__scopeId", "data-v-f2a615f8"]]), hr = { class: "my-grid-filter" }, gr = { class: "mgf-toolbar" }, _r = [
 	"value",
 	"title",
 	"aria-label",
@@ -6466,7 +6794,7 @@ var Qr = 4096, $r = .92, ei = /*#__PURE__*/ z({
 			};
 		}
 		function ee(e) {
-			H();
+			U();
 			let t = z(e);
 			g = {
 				x: t.x,
@@ -6491,12 +6819,12 @@ var Qr = 4096, $r = .92, ei = /*#__PURE__*/ z({
 			_ = n.yaw - p, v = n.pitch - m, p = n.yaw, m = n.pitch, N();
 		}
 		function V(e) {
-			g && (g = null, e.currentTarget?.releasePointerCapture?.(e.pointerId), ne());
+			g && (g = null, e.currentTarget?.releasePointerCapture?.(e.pointerId), H());
 		}
 		function te(e) {
-			e.preventDefault(), H(), h = Zr(h, e.deltaY), N();
+			e.preventDefault(), U(), h = Zr(h, e.deltaY), N();
 		}
-		function ne() {
+		function H() {
 			let e = () => {
 				if (_ *= $r, v *= $r, Math.hypot(_, v) < 1e-4) {
 					C = 0;
@@ -6506,16 +6834,16 @@ var Qr = 4096, $r = .92, ei = /*#__PURE__*/ z({
 			};
 			C = requestAnimationFrame(e);
 		}
-		function H() {
+		function U() {
 			C &&= (cancelAnimationFrame(C), 0);
 		}
-		function re(e) {
+		function ne(e) {
 			e.addEventListener("pointerdown", ee), e.addEventListener("pointermove", B), e.addEventListener("pointerup", V), e.addEventListener("pointercancel", V), e.addEventListener("wheel", te, { passive: !1 });
 		}
-		function U(e) {
+		function W(e) {
 			e.removeEventListener("pointerdown", ee), e.removeEventListener("pointermove", B), e.removeEventListener("pointerup", V), e.removeEventListener("pointercancel", V), e.removeEventListener("wheel", te);
 		}
-		function W() {
+		function G() {
 			c &&= (d && c.deleteTexture(d), u && c.deleteBuffer(u), l && c.deleteProgram(l), d = null, u = null, l = null, null);
 		}
 		return b(() => {
@@ -6524,13 +6852,13 @@ var Qr = 4096, $r = .92, ei = /*#__PURE__*/ z({
 				r("error");
 				return;
 			}
-			re(e), typeof ResizeObserver < "u" && (T = new ResizeObserver(() => N()), T.observe(e)), F(), N();
+			ne(e), typeof ResizeObserver < "u" && (T = new ResizeObserver(() => N()), T.observe(e)), F(), N();
 		}), P(() => [n.url, n.bitmap], () => {
 			F();
 		}), y(() => {
-			E = !0, H();
+			E = !0, U();
 			let e = i.value;
-			e && U(e), T && T.disconnect(), T = null, W();
+			e && W(e), T && T.disconnect(), T = null, G();
 		}), (e, t) => (x(), a("canvas", {
 			ref_key: "canvasRef",
 			ref: i,
@@ -6888,13 +7216,13 @@ var ji = ["src"], Mi = {
 	},
 	emits: ["update:modelValue", "update:index"],
 	setup(t, { expose: r, emit: s }) {
-		let c = t, l = s, d = w(c.modelValue), f = n(() => c.embedded || d.value), p = w(0), m = w(1), _ = w(0), S = w(0), C = w(0), T = w(!1), E = w(!1), D = w(!1), k = w(null), j = w(null), M = w(null), { loading: N, progressText: F, progressRatio: I, displayUrl: L, panoBitmap: z, flatBitmap: ee, failed: B, useThumb: V, width: te, height: ne, load: H, retarget: re, dispose: U } = Ti(() => E.value, { headers: () => c.headers }), W = null;
+		let c = t, l = s, d = w(c.modelValue), f = n(() => c.embedded || d.value), p = w(0), m = w(1), _ = w(0), S = w(0), C = w(0), T = w(!1), E = w(!1), D = w(!1), k = w(null), j = w(null), M = w(null), { loading: N, progressText: F, progressRatio: I, displayUrl: L, panoBitmap: z, flatBitmap: ee, failed: B, useThumb: V, width: te, height: H, load: U, retarget: ne, dispose: W } = Ti(() => E.value, { headers: () => c.headers }), G = null;
 		P(() => c.modelValue, (e) => {
-			c.embedded || (d.value = e, e ? (p.value = fe(c.initialIndex), Z(), H(q.value), h(() => k.value?.focus?.())) : U());
+			c.embedded || (d.value = e, e ? (p.value = fe(c.initialIndex), Z(), U(q.value), h(() => k.value?.focus?.())) : W());
 		}), P(d, (e) => l("update:modelValue", e)), P(p, (e) => l("update:index", e)), P(() => c.initialIndex, (e) => {
 			f.value && (p.value = fe(e), Z());
 		});
-		let G = n(() => c.items?.length ? c.items.map((e, t) => ({
+		let K = n(() => c.items?.length ? c.items.map((e, t) => ({
 			url: e?.url || "",
 			thumbUrl: e?.thumbUrl || "",
 			title: String(e?.title || ""),
@@ -6906,7 +7234,7 @@ var ji = ["src"], Mi = {
 			title: String(c.titles?.[t] || ""),
 			panorama: null,
 			key: `${t}-${e || ""}`
-		}))), K = n(() => G.value.length), q = n(() => G.value[p.value] || {
+		}))), re = n(() => K.value.length), q = n(() => K.value[p.value] || {
 			url: "",
 			thumbUrl: "",
 			title: "",
@@ -6919,13 +7247,13 @@ var ji = ["src"], Mi = {
 			panorama: oe.value,
 			title: ae.value,
 			width: te.value,
-			height: ne.value
+			height: H.value
 		})), Y = n(() => !(!N.value || L.value || E.value || !q.value.thumbUrl)), le = n(() => !!(z.value || L.value)), ue = n(() => I.value < 0 ? {} : { width: `${Math.round(I.value * 100)}%` }), de = n(() => ae.value ? ae.value : ie.value ? `图片 ${p.value + 1}` : "图片预览"), X = n(() => ({ transform: `translate(${S.value}px, ${C.value}px) rotate(${_.value}deg) scale(${m.value})` }));
 		P(() => q.value.key, () => {
-			D.value = !1, me(), Z(), f.value && H(q.value);
+			D.value = !1, me(), Z(), f.value && U(q.value);
 		}), b(() => {
-			f.value && (c.embedded && (p.value = fe(c.initialIndex), Z()), H(q.value));
-		}), y(() => U()), P(ee, (e) => {
+			f.value && (c.embedded && (p.value = fe(c.initialIndex), Z()), U(q.value));
+		}), y(() => W()), P(ee, (e) => {
 			h(() => Ce(e));
 		});
 		function Z() {
@@ -6933,7 +7261,7 @@ var ji = ["src"], Mi = {
 		}
 		function fe(e) {
 			let t = Number(e);
-			return !Number.isFinite(t) || t < 0 ? 0 : Math.min(Math.floor(t), Math.max(0, K.value - 1));
+			return !Number.isFinite(t) || t < 0 ? 0 : Math.min(Math.floor(t), Math.max(0, re.value - 1));
 		}
 		function pe(e, t, n) {
 			return Math.min(n, Math.max(t, e));
@@ -6961,7 +7289,7 @@ var ji = ["src"], Mi = {
 			he(e.clientX - n.left - n.width / 2, e.clientY - n.top - n.height / 2, e.deltaY < 0 ? Zi : 1 / Zi);
 		}
 		function ye(e) {
-			E.value || m.value <= 1 || (T.value = !0, W = {
+			E.value || m.value <= 1 || (T.value = !0, G = {
 				x: e.clientX,
 				y: e.clientY,
 				ox: S.value,
@@ -6969,10 +7297,10 @@ var ji = ["src"], Mi = {
 			}, e.currentTarget?.setPointerCapture?.(e.pointerId));
 		}
 		function be(e) {
-			T.value && W && (S.value = W.ox + (e.clientX - W.x), C.value = W.oy + (e.clientY - W.y));
+			T.value && G && (S.value = G.ox + (e.clientX - G.x), C.value = G.oy + (e.clientY - G.y));
 		}
 		function xe(e) {
-			T.value && (T.value = !1, W = null, e.currentTarget?.releasePointerCapture?.(e.pointerId));
+			T.value && (T.value = !1, G = null, e.currentTarget?.releasePointerCapture?.(e.pointerId));
 		}
 		function Se() {
 			if (!E.value) {
@@ -6991,7 +7319,7 @@ var ji = ["src"], Mi = {
 		}
 		function we(e) {
 			let t = e?.target;
-			te.value ||= t?.naturalWidth || 0, ne.value ||= t?.naturalHeight || 0;
+			te.value ||= t?.naturalWidth || 0, H.value ||= t?.naturalHeight || 0;
 		}
 		function Te() {
 			if (!V.value && q.value.thumbUrl) {
@@ -7001,7 +7329,7 @@ var ji = ["src"], Mi = {
 			B.value = !0;
 		}
 		function Ee() {
-			E.value = !E.value, E.value && me(), re();
+			E.value = !E.value, E.value && me(), ne();
 		}
 		function De() {
 			D.value = !0, E.value = !1;
@@ -7107,18 +7435,18 @@ var ji = ["src"], Mi = {
 					class: "viewer-title",
 					title: de.value
 				}, O(de.value), 9, Hi),
-				K.value > 1 ? (x(), a("div", Ui, [
+				re.value > 1 ? (x(), a("div", Ui, [
 					o("button", {
 						type: "button",
 						class: "nav-btn",
 						disabled: p.value <= 0,
 						onClick: r[0] ||= (e) => ke(-1)
 					}, "上一张", 8, Wi),
-					o("span", Gi, O(p.value + 1) + " / " + O(K.value), 1),
+					o("span", Gi, O(p.value + 1) + " / " + O(re.value), 1),
 					o("button", {
 						type: "button",
 						class: "nav-btn",
-						disabled: p.value >= K.value - 1,
+						disabled: p.value >= re.value - 1,
 						onClick: r[1] ||= (e) => ke(1)
 					}, "下一张", 8, Ki)
 				])) : i("", !0),
@@ -7163,9 +7491,714 @@ var ji = ["src"], Mi = {
 			])
 		], 34)) : i("", !0);
 	}
-}, [["__scopeId", "data-v-7ad04aa3"]]), ea = "__all__";
-function ta(e, t = {}) {
-	let r = t.selects || [], i = t.ranges || [], a = (e) => e.allValue === void 0 ? ea : e.allValue, o = (e) => e.read || ((t) => t?.[e.key]), s = C(Object.fromEntries(r.map((e) => [e.key, a(e)]))), c = C(Object.fromEntries(i.map((e) => [e.key, {
+}, [["__scopeId", "data-v-7ad04aa3"]]), ea = {
+	key: 0,
+	class: "my-tree__empty"
+}, ta = [
+	"aria-level",
+	"aria-selected",
+	"aria-expanded",
+	"onClick",
+	"onContextmenu"
+], na = ["onClick"], ra = {
+	key: 0,
+	class: "my-tree__loading"
+}, ia = {
+	key: 1,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	"stroke-width": "2",
+	"stroke-linecap": "round",
+	"stroke-linejoin": "round"
+}, aa = [
+	"aria-checked",
+	"title",
+	"onClick"
+], oa = {
+	key: 1,
+	class: "my-tree__icon"
+}, sa = ["title"], ca = {
+	key: 0,
+	class: "my-tree__type"
+}, la = ["onClick"], ua = {
+	key: 0,
+	class: "my-tree__menu-icon"
+}, da = 200, fa = /*#__PURE__*/ z({
+	__name: "MyTree",
+	props: {
+		data: {
+			type: Array,
+			default: () => []
+		},
+		nodeKey: {
+			type: String,
+			default: "id"
+		},
+		labelKey: {
+			type: String,
+			default: "label"
+		},
+		childrenKey: {
+			type: String,
+			default: "children"
+		},
+		selected: {
+			type: [String, Number],
+			default: null
+		},
+		defaultExpandAll: {
+			type: Boolean,
+			default: !1
+		},
+		defaultExpandedKeys: {
+			type: Array,
+			default: () => []
+		},
+		lazy: {
+			type: Boolean,
+			default: !1
+		},
+		load: {
+			type: Function,
+			default: null
+		},
+		menu: {
+			type: Array,
+			default: null
+		},
+		checkable: {
+			type: Boolean,
+			default: !1
+		},
+		checkStrictly: {
+			type: Boolean,
+			default: !1
+		},
+		checked: {
+			type: Array,
+			default: null
+		},
+		selectableTypes: {
+			type: Array,
+			default: null
+		},
+		nodeClass: {
+			type: Function,
+			default: null
+		},
+		indent: {
+			type: Number,
+			default: 16
+		},
+		emptyText: {
+			type: String,
+			default: ""
+		},
+		theme: {
+			type: String,
+			default: ""
+		}
+	},
+	emits: [
+		"update:selected",
+		"update:checked",
+		"node-click",
+		"node-expand",
+		"node-contextmenu",
+		"menu-select",
+		"check-change"
+	],
+	setup(t, { expose: r, emit: s }) {
+		let c = t, u = s, d = w(null), f = n(() => Ke(c.theme)), p = (e) => e == null ? "" : String(e[c.nodeKey] ?? ""), m = (e) => e?.[c.labelKey] ?? "";
+		function h(e) {
+			let t = p(e);
+			return Object.prototype.hasOwnProperty.call(j.value, t) ? j.value[t] : e?.[c.childrenKey] ?? null;
+		}
+		function _(e) {
+			return !c.lazy || Object.prototype.hasOwnProperty.call(j.value, p(e));
+		}
+		function b(e) {
+			if (e?.isLeaf === !0) return !1;
+			let t = h(e);
+			return t && t.length ? !0 : c.lazy && !_(e) && typeof c.load == "function";
+		}
+		function S(e) {
+			return !c.selectableTypes?.length || c.selectableTypes.includes(e?.type);
+		}
+		function C(e) {
+			return c.checkable && S(e);
+		}
+		function D(e, t) {
+			for (let n of e || []) {
+				let e = p(n);
+				t.add(e);
+				let r = h(n);
+				r && D(r, t);
+			}
+			return t;
+		}
+		function k(e, t) {
+			S(e) && t.add(p(e));
+			for (let n of h(e) || []) k(n, t);
+			return t;
+		}
+		let A = w(/* @__PURE__ */ new Set()), j = w({}), M = w(/* @__PURE__ */ new Set()), N = w(null), F = n(() => c.selected == null ? N.value : c.selected);
+		P(() => c.data, (e) => {
+			if (c.defaultExpandAll) {
+				let t = (e) => {
+					for (let n of e || []) b(n) && A.value.add(p(n)), t(h(n));
+				};
+				t(e);
+			}
+			for (let e of c.defaultExpandedKeys) A.value.add(String(e));
+			let t = D(e, /* @__PURE__ */ new Set());
+			for (let e of [...A.value]) t.has(e) || A.value.delete(e);
+			for (let e of Object.keys(j.value)) t.has(e) || delete j.value[e];
+			for (let e of [...M.value]) t.has(e) || M.value.delete(e);
+		}, { immediate: !0 });
+		let I = n(() => {
+			let e = [], t = (n, r) => {
+				for (let i of n || []) {
+					let n = p(i), a = A.value.has(n);
+					e.push({
+						node: i,
+						id: n,
+						depth: r,
+						expanded: a
+					});
+					let o = h(i);
+					o && a && t(o, r + 1);
+				}
+			};
+			return t(c.data, 0), e;
+		});
+		function L(e) {
+			let t = p(e);
+			if (M.value.has(t)) return;
+			M.value.add(t);
+			let n = (e) => {
+				M.value.delete(t), j.value = {
+					...j.value,
+					[t]: Array.isArray(e) ? e : []
+				};
+			};
+			typeof c.load == "function" ? c.load(e, n) : n([]);
+		}
+		function z(e, t) {
+			let n = p(e), r = new Set(A.value);
+			if (t) {
+				if (!b(e) || r.has(n)) return !1;
+				r.add(n), A.value = r, u("node-expand", {
+					node: e,
+					expanded: !0
+				}), c.lazy && !_(e) && L(e);
+			} else {
+				if (!r.delete(n)) return !1;
+				A.value = r, u("node-expand", {
+					node: e,
+					expanded: !1
+				});
+			}
+			return !0;
+		}
+		function ee(e) {
+			z(e.node, !e.expanded);
+		}
+		function B(e) {
+			u("node-click", e.node), S(e.node) && (N.value = e.id, u("update:selected", e.id));
+		}
+		let V = w(/* @__PURE__ */ new Set());
+		P(() => c.checked, (e) => {
+			if (!c.checkable || e == null) return;
+			let t = new Set(e.map(String));
+			[...V.value].sort().join(",") !== [...t].sort().join(",") && (V.value = t);
+		}, { immediate: !0 });
+		function te(e = c.data) {
+			if (!c.checkStrictly && c.checkable) for (let t of e || []) {
+				te(h(t));
+				let e = h(t);
+				if (e && e.length) {
+					let n = p(t);
+					e.every((e) => V.value.has(p(e))) ? V.value.add(n) : V.value.delete(n);
+				}
+			}
+		}
+		let H = n(() => {
+			let e = /* @__PURE__ */ new Set();
+			if (c.checkStrictly || !c.checkable) return e;
+			let t = (n) => {
+				let r = !1;
+				for (let i of n || []) {
+					let n = p(i);
+					t(h(i)) && !V.value.has(n) && e.add(n), (V.value.has(n) || e.has(n)) && (r = !0);
+				}
+				return r;
+			};
+			return t(c.data), e;
+		});
+		function U(e) {
+			return V.value.has(e.id);
+		}
+		function ne(e) {
+			return H.value.has(e.id);
+		}
+		function W() {
+			let e = [...V.value];
+			u("update:checked", e), u("check-change", {
+				keys: e,
+				nodes: e.map((e) => me(e)).filter(Boolean)
+			});
+		}
+		function G(e) {
+			if (!C(e.node)) return;
+			let t = new Set(V.value), n = c.checkStrictly ? [e.id] : k(e.node, /* @__PURE__ */ new Set());
+			t.has(e.id) ? n.forEach((e) => t.delete(e)) : n.forEach((e) => t.add(e)), V.value = t, te(), W();
+		}
+		let K = w(!1), re = w(0), q = w(0), ie = w(null), ae = n(() => c.menu || []), oe = null;
+		function J() {
+			oe &&= (clearTimeout(oe), null);
+		}
+		function se() {
+			J();
+		}
+		function ce() {
+			J(), oe = setTimeout(le, da);
+		}
+		function Y(e, t) {
+			let n = ae.value.length;
+			re.value = Math.min(e, Math.max(0, window.innerWidth - 150)), q.value = Math.min(t, Math.max(0, window.innerHeight - n * 30 - 12)), K.value = !0, J(), window.addEventListener("mousedown", ue, !0), window.addEventListener("keydown", de, !0), window.addEventListener("scroll", X, !0);
+		}
+		function le() {
+			J(), K.value && (K.value = !1, window.removeEventListener("mousedown", ue, !0), window.removeEventListener("keydown", de, !0), window.removeEventListener("scroll", X, !0));
+		}
+		function ue(e) {
+			d.value?.contains(e.target) || le();
+		}
+		function de(e) {
+			e.key === "Escape" && le();
+		}
+		function X(e) {
+			d.value?.contains(e.target) || le();
+		}
+		y(le);
+		function Z(e, t) {
+			u("node-contextmenu", {
+				node: e.node,
+				event: t
+			}), ae.value.length && (t.preventDefault(), B(e), ie.value = e.node, Y(t.clientX, t.clientY));
+		}
+		function fe(e) {
+			if (!e || e.disabled) return;
+			let t = ie.value;
+			if (le(), typeof e.handler == "function") return e.handler({ node: t });
+			u("menu-select", {
+				item: e,
+				node: t
+			});
+		}
+		function pe(e) {
+			let t = [];
+			e.id === String(F.value ?? "") && t.push("is-selected"), e.node?.class && t.push(e.node.class);
+			let n = c.nodeClass?.(e.node, e.depth);
+			return n && t.push(n), t;
+		}
+		function me(e, t = c.data) {
+			for (let n of t || []) {
+				if (p(n) === e) return n;
+				let t = me(e, h(n));
+				if (t) return t;
+			}
+			return null;
+		}
+		return r({
+			getNode: (e) => me(String(e)) || null,
+			expand: (e, t = !0) => {
+				let n = me(String(e));
+				return n ? z(n, t) : !1;
+			},
+			getExpandedKeys: () => [...A.value],
+			reload: (e) => {
+				let t = String(e);
+				if (!Object.prototype.hasOwnProperty.call(j.value, t)) return !1;
+				let n = { ...j.value };
+				delete n[t], j.value = n;
+				let r = me(t);
+				return r && A.value.has(t) && c.lazy && L(r), !0;
+			},
+			getSelectedNode: () => F.value == null ? null : me(String(F.value)),
+			getCheckedKeys: () => [...V.value],
+			getCheckedNodes: () => [...V.value].map((e) => me(e)).filter(Boolean),
+			setChecked: (e) => {
+				V.value = new Set((e || []).map(String)), te(), W();
+			},
+			clearChecked: () => setChecked([])
+		}), (n, r) => (x(), a("div", {
+			ref_key: "treeEl",
+			ref: d,
+			class: g(["my-tree", f.value]),
+			role: "tree"
+		}, [
+			I.value.length ? i("", !0) : (x(), a("div", ea, [E(n.$slots, "empty", {}, () => [l(O(t.emptyText || "暂无数据"), 1)], !0)])),
+			(x(!0), a(e, null, T(I.value, (e) => (x(), a("div", {
+				key: e.id,
+				class: g(["my-tree__row", pe(e)]),
+				style: v({ paddingLeft: `${e.depth * t.indent + 8}px` }),
+				role: "treeitem",
+				"aria-level": e.depth + 1,
+				"aria-selected": String(e.id === String(F.value ?? "")),
+				"aria-expanded": b(e.node) ? String(e.expanded) : void 0,
+				onClick: (t) => B(e),
+				onContextmenu: (t) => Z(e, t)
+			}, [
+				o("span", {
+					class: g(["my-tree__arrow", {
+						"is-open": e.expanded,
+						"is-leaf": !b(e.node)
+					}]),
+					onClick: R((t) => ee(e), ["stop"])
+				}, [M.value.has(e.id) ? (x(), a("span", ra)) : (x(), a("svg", ia, [...r[2] ||= [o("path", { d: "M9 6l6 6-6 6" }, null, -1)]]))], 10, na),
+				t.checkable ? (x(), a("span", {
+					key: 0,
+					class: g(["my-tree__check", {
+						"is-checked": U(e),
+						"is-half": ne(e),
+						"is-disabled": !S(e.node)
+					}]),
+					role: "checkbox",
+					"aria-checked": U(e) ? "true" : ne(e) ? "mixed" : "false",
+					title: S(e.node) ? void 0 : "该类型不可选",
+					onClick: R((t) => G(e), ["stop"])
+				}, null, 10, aa)) : i("", !0),
+				e.node?.iconCls ? (x(), a("span", oa, O(e.node.iconCls), 1)) : i("", !0),
+				E(n.$slots, "node", {
+					node: e.node,
+					depth: e.depth,
+					selected: e.id === String(F.value ?? "")
+				}, () => [o("span", {
+					class: "my-tree__label",
+					title: m(e.node)
+				}, O(m(e.node)), 9, sa), e.node?.type == null ? i("", !0) : (x(), a("span", ca, O(e.node.type), 1))], !0),
+				n.$slots["row-end"] ? (x(), a("div", {
+					key: 2,
+					class: "my-tree__end",
+					onClick: r[0] ||= R(() => {}, ["stop"])
+				}, [E(n.$slots, "row-end", {
+					node: e.node,
+					depth: e.depth,
+					selected: e.id === String(F.value ?? "")
+				}, void 0, !0)])) : i("", !0)
+			], 46, ta))), 128)),
+			K.value ? E(n.$slots, "menu", {
+				items: ae.value,
+				node: ie.value,
+				run: fe,
+				close: le
+			}, () => [o("ul", {
+				class: "my-tree__menu",
+				style: v({
+					left: `${re.value}px`,
+					top: `${q.value}px`
+				}),
+				onContextmenu: r[1] ||= R(() => {}, ["prevent"]),
+				onMouseenter: se,
+				onMouseleave: ce
+			}, [(x(!0), a(e, null, T(ae.value, (e) => (x(), a("li", {
+				key: e.name,
+				class: g(["my-tree__menu-item", {
+					"my-tree__menu-item--divided": e.divided,
+					"my-tree__menu-item--disabled": e.disabled
+				}]),
+				onClick: (t) => fe(e)
+			}, [e.iconCls ? (x(), a("span", ua, O(e.iconCls), 1)) : i("", !0), o("span", null, O(e.title || e.name), 1)], 10, la))), 128))], 36)], !0, 1) : i("", !0)
+		], 2));
+	}
+}, [["__scopeId", "data-v-6f25e89b"]]), pa = ["aria-expanded"], ma = ["title"], ha = ["onClick"], ga = {
+	key: 0,
+	class: "my-tree-select__placeholder"
+}, _a = {
+	key: 0,
+	class: "my-tree-select__value"
+}, va = {
+	key: 1,
+	class: "my-tree-select__placeholder"
+}, ya = {
+	key: 0,
+	class: "my-tree-select__hd"
+}, ba = {
+	key: 1,
+	class: "my-tree-select__ft"
+}, xa = 4, Sa = /*#__PURE__*/ z({
+	__name: "MyTreeSelect",
+	props: {
+		data: {
+			type: Array,
+			default: () => []
+		},
+		nodeKey: {
+			type: String,
+			default: "id"
+		},
+		labelKey: {
+			type: String,
+			default: "label"
+		},
+		childrenKey: {
+			type: String,
+			default: "children"
+		},
+		checkable: {
+			type: Boolean,
+			default: !1
+		},
+		selectableTypes: {
+			type: Array,
+			default: null
+		},
+		lazy: {
+			type: Boolean,
+			default: !1
+		},
+		load: {
+			type: Function,
+			default: null
+		},
+		value: {
+			type: [
+				String,
+				Number,
+				Array
+			],
+			default: null
+		},
+		placeholder: {
+			type: String,
+			default: "请选择"
+		},
+		trigger: {
+			type: String,
+			default: "dropdown",
+			validator: (e) => ["dropdown", "dialog"].includes(e)
+		},
+		dialogTitle: {
+			type: String,
+			default: "请选择节点"
+		},
+		dialogWidth: {
+			type: Number,
+			default: 480
+		},
+		panelWidth: {
+			type: Number,
+			default: 260
+		},
+		panelHeight: {
+			type: Number,
+			default: 320
+		},
+		disabled: {
+			type: Boolean,
+			default: !1
+		},
+		clearable: {
+			type: Boolean,
+			default: !0
+		},
+		theme: {
+			type: String,
+			default: ""
+		}
+	},
+	emits: ["update:value", "change"],
+	setup(t, { emit: r }) {
+		let s = t, c = r, l = w(null), d = w(null), f = w(!1), p = n(() => Ke(s.theme)), m = n(() => s.trigger === "dialog"), h = w([]), _ = w([]), b = w(null), S = w(null), C = n(() => s.checkable);
+		function E(e) {
+			return Array.isArray(e) ? e.map(String) : e == null || e === "" ? [] : [String(e)];
+		}
+		P(() => s.value, (e) => {
+			C.value ? m.value || (h.value = E(e)) : S.value = e == null || e === "" ? null : String(e);
+		}, { immediate: !0 });
+		let D = (e) => d.value?.getNode(e)?.[s.labelKey] ?? e, k = n(() => C.value ? "" : s.value != null && s.value !== "" ? D(String(s.value)) : ""), A = n(() => h.value.map((e) => ({
+			key: e,
+			label: D(e)
+		}))), j = n(() => C.value ? h.value.length > 0 : s.value != null && s.value !== ""), M = w(null);
+		function F() {
+			!m.value && f.value && (M.value = l.value?.getBoundingClientRect() || null);
+		}
+		function L() {
+			s.disabled || f.value || (m.value ? (C.value ? _.value = E(s.value) : b.value = s.value ?? null, S.value = s.value ?? null) : M.value = l.value?.getBoundingClientRect() || null, f.value = !0, window.addEventListener("mousedown", ee, !0), window.addEventListener("keydown", B, !0), window.addEventListener("scroll", F, !0), window.addEventListener("resize", F, !0));
+		}
+		function z() {
+			f.value && (f.value = !1, window.removeEventListener("mousedown", ee, !0), window.removeEventListener("keydown", B, !0), window.removeEventListener("scroll", F, !0), window.removeEventListener("resize", F, !0));
+		}
+		function ee(e) {
+			m.value || l.value?.contains(e.target) || z();
+		}
+		function B(e) {
+			e.key === "Escape" && z();
+		}
+		y(z);
+		function V() {
+			s.disabled || (f.value ? z() : L());
+		}
+		function te(e) {
+			let t = e == null || e === "" ? null : String(e);
+			c("update:value", t), c("change", {
+				value: t,
+				node: t == null ? null : d.value?.getNode(t) || null
+			});
+		}
+		function H(e) {
+			h.value = e, c("update:value", e), c("change", {
+				value: e,
+				nodes: e.map((e) => d.value?.getNode(e)).filter(Boolean)
+			});
+		}
+		function U(e) {
+			if (C.value) return;
+			let t = String(e?.[s.nodeKey] ?? "");
+			if (t) {
+				if (S.value = t, m.value) {
+					b.value = t;
+					return;
+				}
+				te(t), z();
+			}
+		}
+		function ne(e) {
+			if (m.value) {
+				_.value = e;
+				return;
+			}
+			H(e);
+		}
+		function W() {
+			C.value ? H([..._.value]) : te(b.value), z();
+		}
+		function G() {
+			C.value ? H([]) : te(null);
+		}
+		let K = n(() => {
+			if (m.value) return { width: `${s.dialogWidth}px` };
+			let e = M.value;
+			if (!e) return { visibility: "hidden" };
+			let t = Math.min(s.panelHeight, Math.max(120, window.innerHeight - 24)), n = Math.max(8, Math.min(e.left, window.innerWidth - s.panelWidth - 8)), r = e.bottom + xa;
+			if (r + t > window.innerHeight - 8) {
+				let n = e.top - xa - t;
+				r = n > 8 ? n : Math.max(8, window.innerHeight - 8 - t);
+			}
+			return {
+				left: `${n}px`,
+				top: `${r}px`,
+				width: `${s.panelWidth}px`,
+				height: `${t}px`
+			};
+		});
+		return (n, r) => (x(), a("div", {
+			ref_key: "rootEl",
+			ref: l,
+			class: g(["my-tree-select", [p.value, { "is-disabled": t.disabled }]])
+		}, [
+			o("div", {
+				class: g(["my-tree-select__trigger", {
+					"is-open": f.value,
+					"is-disabled": t.disabled
+				}]),
+				role: "combobox",
+				"aria-expanded": String(f.value),
+				onClick: V
+			}, [
+				C.value ? (x(), a(e, { key: 0 }, [(x(!0), a(e, null, T(A.value, (e) => (x(), a("span", {
+					key: e.key,
+					class: "my-tree-select__tag",
+					onClick: r[0] ||= R(() => {}, ["stop"])
+				}, [o("span", {
+					class: "my-tree-select__tag-label",
+					title: e.label
+				}, O(e.label), 9, ma), (x(), a("svg", {
+					class: "my-tree-select__tag-close",
+					viewBox: "0 0 24 24",
+					fill: "none",
+					stroke: "currentColor",
+					"stroke-width": "2",
+					"stroke-linecap": "round",
+					onClick: R((t) => H(h.value.filter((t) => t !== e.key)), ["stop"])
+				}, [...r[1] ||= [o("path", { d: "M18 6 6 18M6 6l12 12" }, null, -1)]], 8, ha))]))), 128)), A.value.length ? i("", !0) : (x(), a("span", ga, O(t.placeholder), 1))], 64)) : (x(), a(e, { key: 1 }, [k.value ? (x(), a("span", _a, O(k.value), 1)) : (x(), a("span", va, O(t.placeholder), 1))], 64)),
+				t.clearable && j.value ? (x(), a("span", {
+					key: 2,
+					class: "my-tree-select__clear",
+					title: "清空",
+					onClick: R(G, ["stop"])
+				}, "×")) : i("", !0),
+				r[2] ||= o("svg", {
+					class: "my-tree-select__caret",
+					viewBox: "0 0 24 24",
+					fill: "none",
+					stroke: "currentColor",
+					"stroke-width": "2",
+					"stroke-linecap": "round",
+					"stroke-linejoin": "round"
+				}, [o("path", { d: "M6 9l6 6 6-6" })], -1)
+			], 10, pa),
+			f.value && m.value ? (x(), a("div", {
+				key: 0,
+				class: "my-tree-select__mask",
+				onClick: z
+			})) : i("", !0),
+			I(o("div", {
+				class: g(["my-tree-select__float", { "my-tree-select__float--dialog": m.value }]),
+				style: v(K.value)
+			}, [
+				m.value ? (x(), a("div", ya, [o("span", null, O(t.dialogTitle), 1), o("span", {
+					class: "my-tree-select__hd-close",
+					title: "关闭",
+					onClick: z
+				}, "×")])) : i("", !0),
+				o("div", {
+					class: "my-tree-select__tree",
+					style: v(m.value ? { height: `${t.panelHeight}px` } : null)
+				}, [u(fa, {
+					ref_key: "treeRef",
+					ref: d,
+					data: t.data,
+					"node-key": t.nodeKey,
+					"label-key": t.labelKey,
+					"children-key": t.childrenKey,
+					checkable: t.checkable,
+					"selectable-types": t.selectableTypes,
+					lazy: t.lazy,
+					load: t.load,
+					selected: C.value ? null : S.value,
+					checked: C.value ? m.value ? _.value : h.value : null,
+					"onUpdate:checked": ne,
+					onNodeClick: U
+				}, null, 8, [
+					"data",
+					"node-key",
+					"label-key",
+					"children-key",
+					"checkable",
+					"selectable-types",
+					"lazy",
+					"load",
+					"selected",
+					"checked"
+				])], 4),
+				m.value ? (x(), a("div", ba, [o("button", {
+					type: "button",
+					class: "my-tree-select__btn",
+					onClick: z
+				}, "取消"), o("button", {
+					type: "button",
+					class: "my-tree-select__btn is-primary",
+					onClick: W
+				}, "确定")])) : i("", !0)
+			], 6), [[N, f.value]])
+		], 2));
+	}
+}, [["__scopeId", "data-v-50644af4"]]), Ca = "__all__";
+function wa(e, t = {}) {
+	let r = t.selects || [], i = t.ranges || [], a = (e) => e.allValue === void 0 ? Ca : e.allValue, o = (e) => e.read || ((t) => t?.[e.key]), s = C(Object.fromEntries(r.map((e) => [e.key, a(e)]))), c = C(Object.fromEntries(i.map((e) => [e.key, {
 		min: "",
 		max: ""
 	}]))), l = n(() => {
@@ -7269,7 +8302,7 @@ function ta(e, t = {}) {
 }
 //#endregion
 //#region src/mylayout/index.js
-var na = {
+var Ta = {
 	MyBorderLayout: Jt,
 	MyGridLayout: en,
 	MyMainFrame: tn,
@@ -7283,14 +8316,16 @@ var na = {
 	MyGridFilterBar: Sr,
 	MyGridFilterDrawer: Br,
 	MyPhotoViewer: $i,
-	MyPanoramaViewer: ei
+	MyPanoramaViewer: ei,
+	MyTree: fa,
+	MyTreeSelect: Sa
 };
-function ra(e) {
-	for (let t in na) e.component(t, na[t]);
+function Ea(e) {
+	for (let t in Ta) e.component(t, Ta[t]);
 }
-var ia = {
-	install: ra,
-	...na
+var Da = {
+	install: Ea,
+	...Ta
 };
 //#endregion
-export { Me as DEFAULT_PANEL_NAME, He as DEFAULT_THEME, Nn as MyApiDoc, Jt as MyBorderLayout, sn as MyFloatPanel, Sr as MyGridFilterBar, Br as MyGridFilterDrawer, en as MyGridLayout, mr as MyGridList, tn as MyMainFrame, Yn as MyPagerBar, mt as MyPanel, bt as MyPanelContent, ei as MyPanoramaViewer, $i as MyPhotoViewer, ke as MySplitter, Mt as MyTabs, je as ROOT_LAYOUT_ID, Ue as THEMES, ia as default, Pe as genLayoutId, Re as getLayout, ze as hasLayout, _t as isComponentPath, Pn as isEmptySortValue, Be as listLayoutIds, Fe as makeChildLayoutId, Ge as normalizeTheme, In as numSortValue, Ie as registerLayout, gt as resolvePathComponent, Ke as themeClass, Le as unregisterLayout, Fn as useGridColumnControls, ta as useGridFilter, Rn as useLocalPager, Ti as usePhotoSource, qe as useThemeContext };
+export { Me as DEFAULT_PANEL_NAME, He as DEFAULT_THEME, Nn as MyApiDoc, Jt as MyBorderLayout, sn as MyFloatPanel, Sr as MyGridFilterBar, Br as MyGridFilterDrawer, en as MyGridLayout, mr as MyGridList, tn as MyMainFrame, Yn as MyPagerBar, mt as MyPanel, bt as MyPanelContent, ei as MyPanoramaViewer, $i as MyPhotoViewer, ke as MySplitter, Mt as MyTabs, fa as MyTree, Sa as MyTreeSelect, je as ROOT_LAYOUT_ID, Ue as THEMES, Da as default, Pe as genLayoutId, Re as getLayout, ze as hasLayout, _t as isComponentPath, Pn as isEmptySortValue, Be as listLayoutIds, Fe as makeChildLayoutId, Ge as normalizeTheme, In as numSortValue, Ie as registerLayout, gt as resolvePathComponent, Ke as themeClass, Le as unregisterLayout, Fn as useGridColumnControls, wa as useGridFilter, Rn as useLocalPager, Ti as usePhotoSource, qe as useThemeContext };
