@@ -4,14 +4,11 @@
 
 | jar | 说明 |
 | --- | --- |
-| backend/1.0.0-SNAPSHOT/my-gis-1.0.0-SNAPSHOT.jar | GIS 能力层核心：图形解析、矢量读写、空间方言与算子 |
-| backend/1.0.0-SNAPSHOT/my-gis-ogr-1.0.0-SNAPSHOT.jar | GDAL/OGR 文件数据集扩展（FileGDB / SHP / GeoJSON） |
+| 1.0.0-SNAPSHOT/my-gis-1.0.0-SNAPSHOT.jar | GIS 能力层核心：图形解析、矢量读写、空间方言与算子 |
+| 1.0.0-SNAPSHOT/my-gis-ogr-1.0.0-SNAPSHOT.jar | GDAL/OGR 文件数据集扩展（FileGDB / SHP / GeoJSON） |
 
-获取方式：
-
-```bash
-git clone --depth 1 --branch main https://gitee.com/crhcss/my-layout.git
-cp my-layout/backend/1.0.0-SNAPSHOT/*.jar libs/
-```
-
-依赖坐标（com.crhcss.gis / my-gis / my-gis-ogr）与版本管理见 backend/pom.xml。
+| 文档 | 内容 |
+| --- | --- |
+| `USAGE.md` | 第三方 / AI 读取入口：获取 jar、依赖坐标、运行环境、配置项、常见坑 |
+| `API.md` | public 类型与 public 方法签名全量清单 |
+| `pom.xml` | 聚合父 POM，依赖版本管理参考 |
