@@ -10,21 +10,21 @@
     "url": "git+https://github.com/crhcss/my-layout.git"
   },
   "homepage": "https://github.com/crhcss/my-layout#readme",
-  "main": "./dist/my-layout.cjs",
-  "module": "./dist/my-layout.js",
-  "unpkg": "./dist/my-layout.umd.js",
-  "jsdelivr": "./dist/my-layout.umd.js",
+  "main": "./frontend/dist/my-layout.cjs",
+  "module": "./frontend/dist/my-layout.js",
+  "unpkg": "./frontend/dist/my-layout.umd.js",
+  "jsdelivr": "./frontend/dist/my-layout.umd.js",
   "exports": {
     ".": {
-      "import": "./dist/my-layout.js",
-      "require": "./dist/my-layout.cjs",
-      "default": "./dist/my-layout.js"
+      "import": "./frontend/dist/my-layout.js",
+      "require": "./frontend/dist/my-layout.cjs",
+      "default": "./frontend/dist/my-layout.js"
     },
-    "./style.css": "./dist/style.css"
+    "./style.css": "./frontend/dist/style.css"
   },
   "files": [
-    "dist",
-    "docs"
+    "frontend/dist",
+    "frontend/docs"
   ],
   "peerDependencies": {
     "vue": "^3.3.0"

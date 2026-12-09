@@ -382,7 +382,7 @@ var R = (e, t) => {
 			}, [(b(), a("svg", Te, [o("path", { d: Me.value }, null, 8, Ee)]))], 40, we)) : i("", !0)
 		], 64))], 2)], 34)) : i("", !0)], 34));
 	}
-}, [["__scopeId", "data-v-378f5e57"]]), Ae = /* @__PURE__ */ new Map(), je = "BorderLayout", Me = "defaultname", Ne = 0;
+}, [["__scopeId", "data-v-c48e2814"]]), Ae = /* @__PURE__ */ new Map(), je = "BorderLayout", Me = "defaultname", Ne = 0;
 function Pe(e = "layout") {
 	return `${e}_${++Ne}`;
 }
@@ -787,7 +787,7 @@ var Je = {
 			e.hasFooter ? (b(), a("div", pt, [T(t.$slots, "footer", {}, () => [l(D(e.footer), 1)], !0)])) : i("", !0)
 		], 6));
 	}
-}, [["__scopeId", "data-v-610101fc"]]), ht = null;
+}, [["__scopeId", "data-v-805580df"]]), ht = null;
 function gt(e) {
 	return typeof ht == "function" ? ht(e) : null;
 }
@@ -831,7 +831,7 @@ var vt = ["src"], yt = ["innerHTML"], bt = /*#__PURE__*/ R({
 			innerHTML: e.item.html
 		}, null, 8, yt)) : T(t.$slots, "default", {}, void 0, !0, 3);
 	}
-}, [["__scopeId", "data-v-dc676fbc"]]), xt = ["data-panel"], St = {
+}, [["__scopeId", "data-v-3f600da1"]]), xt = ["data-panel"], St = {
 	class: "my-tabs__bar",
 	role: "tablist"
 }, Ct = [
@@ -1128,7 +1128,7 @@ var vt = ["src"], yt = ["innerHTML"], bt = /*#__PURE__*/ R({
 			}, [e.iconCls ? (b(), a("span", At, D(e.iconCls), 1)) : i("", !0), o("span", null, D(e.title || e.name), 1)], 10, kt))), 128))], 36)], !0, 0) : i("", !0)
 		], 10, xt));
 	}
-}, [["__scopeId", "data-v-74605ae0"]]), Nt = /* @__PURE__ */ "title.iconCls.hasTitle.hasSubTitle.subTitle.hasTool.hasFooter.footer.border.scroll.noscroll.opacity.headerHeight.bodyPadding.panelClass.headerClass.bodyClass.panelStyle.headerStyle.bodyStyle.theme.min.max.close.refresh.nav".split("."), Pt = Object.freeze({
+}, [["__scopeId", "data-v-cebabc82"]]), Nt = /* @__PURE__ */ "title.iconCls.hasTitle.hasSubTitle.subTitle.hasTool.hasFooter.footer.border.scroll.noscroll.opacity.headerHeight.bodyPadding.panelClass.headerClass.bodyClass.panelStyle.headerStyle.bodyStyle.theme.min.max.close.refresh.nav".split("."), Pt = Object.freeze({
 	north: !0,
 	south: !0,
 	west: !0,
@@ -2370,7 +2370,7 @@ var Vt = [
 			}, null, 512)
 		], 10, Vt));
 	}
-}, [["__scopeId", "data-v-6521c1ee"]]), Yt = ["data-layout-id"], Xt = ["data-region"], Zt = 12, Qt = 24, $t = 4e3, en = /*#__PURE__*/ R({
+}, [["__scopeId", "data-v-1cefc55b"]]), Yt = ["data-layout-id"], Xt = ["data-region"], Zt = 12, Qt = 24, $t = 4e3, en = /*#__PURE__*/ R({
 	__name: "MyGridLayout",
 	props: {
 		layoutId: {
@@ -2718,7 +2718,7 @@ var Vt = [
 			_: 2
 		}, 1040)], 12, Xt)) : i("", !0)], 64))), 128))], 6)) : i("", !0)], 64))), 128))], 10, Yt));
 	}
-}, [["__scopeId", "data-v-70df8665"]]), tn = {
+}, [["__scopeId", "data-v-e5c8ac34"]]), tn = {
 	__name: "MyMainFrame",
 	props: {
 		frameType: {
@@ -3344,7 +3344,7 @@ var Vt = [
 			}, null, 32)], 64)) : i("", !0)
 		], 6)) : i("", !0)], 8, ["to"]));
 	}
-}, [["__scopeId", "data-v-10ab1c2c"]]), cn = [
+}, [["__scopeId", "data-v-36d48f3e"]]), cn = [
 	{
 		name: "MyBorderLayout",
 		desc: "核心 Border 布局容器。五区（north / west / center / east / south）CSS Grid 实现，支持嵌套布局、区域优先级、最大化（center / layout / page）、面板导航、区域悬浮（item.float）与区域面板多标签（item.tab）。",
@@ -5615,7 +5615,7 @@ var Vt = [
 			]))), 128))])])])) : i("", !0)
 		])) : i("", !0)])])], 2)) : i("", !0)]));
 	}
-}, [["__scopeId", "data-v-b53e1577"]]);
+}, [["__scopeId", "data-v-65a39ae9"]]);
 function Pn(e) {
 	return e == null || e === "" || typeof e == "number" && Number.isNaN(e);
 }
@@ -5940,7 +5940,7 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 			}, D(e) + "条/页", 9, qn))), 128))], 40, Kn)
 		]));
 	}
-}, [["__scopeId", "data-v-1591103c"]]), Xn = {
+}, [["__scopeId", "data-v-97c0ff90"]]), Xn = {
 	key: 0,
 	class: "my-grid-list__toolbar"
 }, Zn = { class: "my-grid-list__body" }, Qn = {
@@ -6348,7 +6348,7 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 			])) : i("", !0)
 		], 2));
 	}
-}, [["__scopeId", "data-v-f2a615f8"]]), hr = { class: "my-grid-filter" }, gr = { class: "mgf-toolbar" }, _r = [
+}, [["__scopeId", "data-v-3f15b4b1"]]), hr = { class: "my-grid-filter" }, gr = { class: "mgf-toolbar" }, _r = [
 	"value",
 	"title",
 	"aria-label",
@@ -6428,7 +6428,7 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 				title: "高级搜索",
 				"aria-label": "高级搜索",
 				onClick: r[0] ||= (e) => s("open-advanced")
-			}, [r[3] ||= c("<svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\" data-v-71872849><path d=\"M2 4h5.1a3 3 0 0 1 5.8 0H14a1 1 0 1 1 0 2h-1.1a3 3 0 0 1-5.8 0H2a1 1 0 0 1 0-2Zm5.1 8H2a1 1 0 1 0 0 2h5.1a3 3 0 0 0 5.8 0H14a1 1 0 1 0 0-2h-1.1a3 3 0 0 0-5.8 0Z\" data-v-71872849></path><circle cx=\"10\" cy=\"5\" r=\"1.4\" data-v-71872849></circle><circle cx=\"10\" cy=\"13\" r=\"1.4\" data-v-71872849></circle></svg><span class=\"mgf-adv-text\" data-v-71872849>高级</span>", 2), t.activeCount > 0 ? (b(), a("span", yr, D(t.activeCount), 1)) : i("", !0)], 2),
+			}, [r[3] ||= c("<svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\" data-v-f0a9c7e1><path d=\"M2 4h5.1a3 3 0 0 1 5.8 0H14a1 1 0 1 1 0 2h-1.1a3 3 0 0 1-5.8 0H2a1 1 0 0 1 0-2Zm5.1 8H2a1 1 0 1 0 0 2h5.1a3 3 0 0 0 5.8 0H14a1 1 0 1 0 0-2h-1.1a3 3 0 0 0-5.8 0Z\" data-v-f0a9c7e1></path><circle cx=\"10\" cy=\"5\" r=\"1.4\" data-v-f0a9c7e1></circle><circle cx=\"10\" cy=\"13\" r=\"1.4\" data-v-f0a9c7e1></circle></svg><span class=\"mgf-adv-text\" data-v-f0a9c7e1>高级</span>", 2), t.activeCount > 0 ? (b(), a("span", yr, D(t.activeCount), 1)) : i("", !0)], 2),
 			t.hasFilter ? (b(), a("button", {
 				key: 0,
 				type: "button",
@@ -6458,7 +6458,7 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 			onClick: r[2] ||= (e) => s("clear-chips")
 		}, "清空")])) : i("", !0)]));
 	}
-}, [["__scopeId", "data-v-71872849"]]), Cr = { class: "mgfd-title" }, wr = { class: "mgfd-body" }, Tr = ["title"], Er = { class: "range-box" }, Dr = [
+}, [["__scopeId", "data-v-f0a9c7e1"]]), Cr = { class: "mgfd-title" }, wr = { class: "mgfd-body" }, Tr = ["title"], Er = { class: "range-box" }, Dr = [
 	"value",
 	"aria-label",
 	"onInput"
@@ -6632,7 +6632,7 @@ var zn = { class: "my-grid-pager" }, Bn = ["title"], Vn = ["disabled"], Hn = ["d
 			"offset"
 		])], 2));
 	}
-}, [["__scopeId", "data-v-f0ef07b6"]]), Vr = Math.PI / 180, Hr = 100 * Vr, Ur = 30 * Vr, Wr = 120 * Vr, Gr = 85 * Vr;
+}, [["__scopeId", "data-v-c4d3afc4"]]), Vr = Math.PI / 180, Hr = 100 * Vr, Ur = 30 * Vr, Wr = 120 * Vr, Gr = 85 * Vr;
 function Kr(e, t) {
 	let n = Math.max(Number(t) || 1, .001);
 	return 2 * Math.atan(Math.tan(e * .5) / n);
@@ -6869,7 +6869,7 @@ var Qr = 4096, $r = .92, ei = /*#__PURE__*/ R({
 			class: "my-pano-canvas"
 		}, null, 512));
 	}
-}, [["__scopeId", "data-v-a4b4d1e7"]]), ti = 8192, ni = 4096, ri = 262144, ii = 1048576;
+}, [["__scopeId", "data-v-82ee502d"]]), ti = 8192, ni = 4096, ri = 262144, ii = 1048576;
 function ai(e, t) {
 	return !Number.isFinite(t) || t <= 0 ? "正在加载…" : `${Math.min(100, Math.round(e / t * 100))}% · ${oi(e)} / ${oi(t)}`;
 }
@@ -7556,7 +7556,7 @@ var ji = ["src"], Mi = {
 			])
 		], 34)) : i("", !0);
 	}
-}, [["__scopeId", "data-v-95fffc8f"]]), ta = {
+}, [["__scopeId", "data-v-a1664a37"]]), ta = {
 	key: 0,
 	class: "my-tree__empty"
 }, na = [
@@ -7978,7 +7978,7 @@ var ji = ["src"], Mi = {
 			}, [e.iconCls ? (b(), a("span", da, D(e.iconCls), 1)) : i("", !0), o("span", null, D(e.title || e.name), 1)], 10, ua))), 128))], 36)], !0, 1) : i("", !0)
 		], 2));
 	}
-}, [["__scopeId", "data-v-e7b2594a"]]), ma = ["aria-expanded"], ha = ["title"], ga = ["onClick"], _a = {
+}, [["__scopeId", "data-v-6f25e89b"]]), ma = ["aria-expanded"], ha = ["title"], ga = ["onClick"], _a = {
 	key: 0,
 	class: "my-tree-select__placeholder"
 }, va = {
@@ -8261,7 +8261,7 @@ var ji = ["src"], Mi = {
 			], 6), [[M, f.value]])
 		], 2));
 	}
-}, [["__scopeId", "data-v-8fb7b0d4"]]), wa = "__all__";
+}, [["__scopeId", "data-v-50644af4"]]), wa = "__all__";
 function Ta(e, t = {}) {
 	let r = t.selects || [], i = t.ranges || [], a = (e) => e.allValue === void 0 ? wa : e.allValue, o = (e) => e.read || ((t) => t?.[e.key]), s = S(Object.fromEntries(r.map((e) => [e.key, a(e)]))), c = S(Object.fromEntries(i.map((e) => [e.key, {
 		min: "",
