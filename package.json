@@ -24,7 +24,9 @@
   },
   "files": [
     "frontend/dist",
-    "frontend/docs"
+    "frontend/docs",
+    "frontend/API.md",
+    "frontend/USAGE.md"
   ],
   "peerDependencies": {
     "vue": "^3.3.0"
