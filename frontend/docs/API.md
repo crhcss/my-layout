@@ -1,12 +1,12 @@
 # @crhcss/my-layout API 文档
 
-> 版本 v2.1.0 · 生成自 src/mylayout/composables/apiDocs.js（npm run build:docs）
+> 版本 v2.1.1 · 生成自 src/mylayout/composables/apiDocs.js（npm run build:docs）
 
 **组件索引**：[MyBorderLayout](#myborderlayout) · [MyMainFrame](#mymainframe) · [MyPanel](#mypanel) · [MyPanelContent](#mypanelcontent) · [MyTabs](#mytabs) · [MySplitter](#mysplitter) · [MyFloatPanel](#myfloatpanel) · [MyGridLayout](#mygridlayout) · [MyGridList](#mygridlist) · [MyPagerBar](#mypagerbar) · [MyGridFilterBar](#mygridfilterbar) · [MyGridFilterDrawer](#mygridfilterdrawer) · [MyPhotoViewer](#myphotoviewer) · [MyPanoramaViewer](#mypanoramaviewer) · [MyTree](#mytree) · [MyTreeSelect](#mytreeselect) · [Composables（组合式函数）](#composables-组合式函数-)
 
 ## MyBorderLayout
 
-核心 Border 布局容器。五区（north / west / center / east / south）CSS Grid 实现，支持嵌套布局、区域优先级、最大化（center / layout / page）、面板导航、区域悬浮（item.float）与区域面板多标签（item.tab）。
+核心 Border 布局容器。五区（north / west / center / east / south）CSS Grid 实现，支持嵌套布局、区域优先级、最大化（center / layout / page）、面板导航、区域悬浮（item.float）与区域面板多标签（item.tab）。区域只做摆位：区域内直接内容默认铺满区域两轴（组件显式设定的宽 / 高优先，不被拉伸），布局自身不提供滚动条，内容溢出时由区域内组件内部自行滚动。
 
 ### Props（属性）
 
@@ -540,7 +540,7 @@ grid 列表的快速筛选条：N 个下拉（按剩余空间等比收缩）+ �
 | `urls` | Array | `[]` | 图片 URL 列表（未传 items 时使用）。 |
 | `titles` | Array | `[]` | 与 urls 对齐的标题（用于全景文件名推断与标题栏显示）。 |
 | `items` | Array | `[]` | 媒体条目 [{ url 原图, thumbUrl 缩略图, title, panorama: true\|false\|null }]，优先于 urls/titles；panorama 未标注时按文件名（Pano / 360）与尺寸推断。 |
-| `initialIndex` | Number | `0` | 初始序号；配合 update:index 可做双向定位。 |
+| `initialIndex` | Number | `0` | 初始序号（0 基）；打开时按此定位，挂载即打开、打开后修改、items 晚于打开到达三种情形均生效。点击缩略图打开时，请父层在置 visible=true 的同一 tick 内把它设为被点击项下标，否则默认从第 1 张起。 |
 | `headers` | Object \| Function | `null` | 图片下载请求头（Object 或 () => Object），媒体端点鉴权用。 |
 | `embedded` | Boolean | `false` | 内嵌模式：填满外部容器（如 MyFloatPanel 内容区），不覆盖宿主，也不显示自身关闭按钮。 |
 

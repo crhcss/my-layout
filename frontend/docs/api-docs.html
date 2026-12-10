@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>@crhcss/my-layout · API 文档 v2.1.0</title>
+<title>@crhcss/my-layout · API 文档 v2.1.1</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; color: #303133; background: #fff; display: flex; min-height: 100vh; }
@@ -31,7 +31,7 @@ code { display: inline-block; padding: 1px 6px; background: #f0f2f5; color: #c72
 </head>
 <body id="top">
 <aside>
-  <div class="brand">@crhcss/my-layout<small>API 文档 v2.1.0</small></div>
+  <div class="brand">@crhcss/my-layout<small>API 文档 v2.1.1</small></div>
   <div class="nav-title">组件 / 模块</div>
   <a class="nav-item" href="#myborderlayout">MyBorderLayout</a>
 <a class="nav-item" href="#mymainframe">MyMainFrame</a>
@@ -54,7 +54,7 @@ code { display: inline-block; padding: 1px 6px; background: #f0f2f5; color: #c72
 <div class="wrap">
   <main class="doc" id="myborderlayout">
     <h2>MyBorderLayout</h2>
-    <p class="desc">核心 Border 布局容器。五区（north / west / center / east / south）CSS Grid 实现，支持嵌套布局、区域优先级、最大化（center / layout / page）、面板导航、区域悬浮（item.float）与区域面板多标签（item.tab）。</p>
+    <p class="desc">核心 Border 布局容器。五区（north / west / center / east / south）CSS Grid 实现，支持嵌套布局、区域优先级、最大化（center / layout / page）、面板导航、区域悬浮（item.float）与区域面板多标签（item.tab）。区域只做摆位：区域内直接内容默认铺满区域两轴（组件显式设定的宽 / 高优先，不被拉伸），布局自身不提供滚动条，内容溢出时由区域内组件内部自行滚动。</p>
     
     <section>
       <h3>Props（属性）</h3>
@@ -347,7 +347,7 @@ code { display: inline-block; padding: 1px 6px; background: #f0f2f5; color: #c72
     <section>
       <h3>Props（属性）</h3>
       <table><thead><tr><th class="c-name">名称</th><th class="c-type">类型</th><th class="c-def">默认</th><th class="">说明</th></tr></thead>
-      <tbody><tr><td><code>modelValue</code></td><td class="dim">Boolean</td><td><code>false</code></td><td>显隐（v-model）；embedded 模式忽略（显隐由外层容器决定）。</td></tr><tr><td><code>urls</code></td><td class="dim">Array</td><td><code>[]</code></td><td>图片 URL 列表（未传 items 时使用）。</td></tr><tr><td><code>titles</code></td><td class="dim">Array</td><td><code>[]</code></td><td>与 urls 对齐的标题（用于全景文件名推断与标题栏显示）。</td></tr><tr><td><code>items</code></td><td class="dim">Array</td><td><code>[]</code></td><td>媒体条目 [{ url 原图, thumbUrl 缩略图, title, panorama: true|false|null }]，优先于 urls/titles；panorama 未标注时按文件名（Pano / 360）与尺寸推断。</td></tr><tr><td><code>initialIndex</code></td><td class="dim">Number</td><td><code>0</code></td><td>初始序号；配合 update:index 可做双向定位。</td></tr><tr><td><code>headers</code></td><td class="dim">Object | Function</td><td><code>null</code></td><td>图片下载请求头（Object 或 () =&gt; Object），媒体端点鉴权用。</td></tr><tr><td><code>embedded</code></td><td class="dim">Boolean</td><td><code>false</code></td><td>内嵌模式：填满外部容器（如 MyFloatPanel 内容区），不覆盖宿主，也不显示自身关闭按钮。</td></tr></tbody></table>
+      <tbody><tr><td><code>modelValue</code></td><td class="dim">Boolean</td><td><code>false</code></td><td>显隐（v-model）；embedded 模式忽略（显隐由外层容器决定）。</td></tr><tr><td><code>urls</code></td><td class="dim">Array</td><td><code>[]</code></td><td>图片 URL 列表（未传 items 时使用）。</td></tr><tr><td><code>titles</code></td><td class="dim">Array</td><td><code>[]</code></td><td>与 urls 对齐的标题（用于全景文件名推断与标题栏显示）。</td></tr><tr><td><code>items</code></td><td class="dim">Array</td><td><code>[]</code></td><td>媒体条目 [{ url 原图, thumbUrl 缩略图, title, panorama: true|false|null }]，优先于 urls/titles；panorama 未标注时按文件名（Pano / 360）与尺寸推断。</td></tr><tr><td><code>initialIndex</code></td><td class="dim">Number</td><td><code>0</code></td><td>初始序号（0 基）；打开时按此定位，挂载即打开、打开后修改、items 晚于打开到达三种情形均生效。点击缩略图打开时，请父层在置 visible=true 的同一 tick 内把它设为被点击项下标，否则默认从第 1 张起。</td></tr><tr><td><code>headers</code></td><td class="dim">Object | Function</td><td><code>null</code></td><td>图片下载请求头（Object 或 () =&gt; Object），媒体端点鉴权用。</td></tr><tr><td><code>embedded</code></td><td class="dim">Boolean</td><td><code>false</code></td><td>内嵌模式：填满外部容器（如 MyFloatPanel 内容区），不覆盖宿主，也不显示自身关闭按钮。</td></tr></tbody></table>
     </section>
     
     <section>
